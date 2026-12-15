@@ -115,12 +115,14 @@ export class Viewer {
 
       // ข้อความบนภาพ: คิดตำแหน่งเป็นพิกัดบนจอ (หลังกลับภาพกระจกแล้ว) ให้อ่านได้ปกติเสมอ
       const mir = this.el.classList.contains("mirror");
-      ctx.font = "bold 18px sans-serif";
+      // ปรับขนาดตัวอักษรตามขนาดที่แสดงจริง วิดีโอความละเอียดสูงที่ถูกย่อจะได้ยังอ่านออก (~16px บนจอ)
+      const k = Math.max(1, W / (this.canvas.clientWidth || W));
+      ctx.font = `bold ${Math.round(16 * k)}px sans-serif`;
       const screenX = (i) => (mir ? W - px(i)[0] : px(i)[0]);
       const text = (t, sx, y, color) => {
         ctx.save();
         if (mir) { ctx.translate(W - sx, y); ctx.scale(-1, 1); } else ctx.translate(sx, y);
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 4 * k;
         ctx.strokeStyle = "rgba(0,0,0,0.75)";
         ctx.strokeText(t, 0, 0);
         ctx.fillStyle = color;
@@ -134,7 +136,7 @@ export class Viewer {
           if (t == null || !has(i)) continue;
           const w = ctx.measureText(t).width;
           const toRight = outer == null ? i === li : i === outer;
-          text(t, toRight ? screenX(i) + 14 : screenX(i) - 14 - w, px(i)[1] + 6, color);
+          text(t, toRight ? screenX(i) + 12 * k : screenX(i) - 12 * k - w, px(i)[1] + 6 * k, color);
         }
       };
       if (angles && has(23) && has(24)) pair(23, 24, `L:${Math.trunc(angles.left)}`, `R:${Math.trunc(angles.right)}`);
