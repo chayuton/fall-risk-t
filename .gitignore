@@ -24,3 +24,6 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Web build output (copied from assets/ at build time)
+web/models/*.task

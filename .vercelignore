@@ -1,0 +1,8 @@
+# Vercel ใช้แค่เว็บใน web/ ไม่ต้องอัปโหลดโค้ด Python ฝั่งเดสก์ท็อป
+*.py
+*.bat
+requirements.txt
+core/
+tools/
+data/
+venv/
