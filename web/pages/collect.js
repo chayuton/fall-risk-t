@@ -1,11 +1,11 @@
 // เมนู 1: เก็บข้อมูลการเคลื่อนไหว (collect_data.py)
 import { CONFIG, SESSION_HEADER } from "../lib/config.js";
 import { toCSV } from "../lib/csv.js";
-import { extractPoints, isValidPose, angle3d, relativeFeatures } from "../lib/features.js";
+import { extractPoints, isValidPose, angle3d, relativeFeatures, jointAngles } from "../lib/features.js";
 import { detect, getLandmarker } from "../lib/pose.js";
 import { files } from "../lib/store.js";
 import { h, logger, stampCompact, stampRow, nextFrame } from "../lib/util.js";
-import { Viewer, cameraSettings } from "../lib/viewer.js";
+import { Viewer, cameraSettings, jointAnglePanel } from "../lib/viewer.js";
 import { cameraSupportProblem } from "../lib/camera.js";
 import { setInputFiles, takeHandoff } from "../lib/samples.js";
 
@@ -72,6 +72,7 @@ async function processVideo(viewer, landmarker, { onFrame, shouldStop, isPaused 
 
 export function render(root) {
   const viewer = new Viewer();
+  const anglePanel = jointAnglePanel();
   const logEl = h("div", { class: "log" });
   const log = logger(logEl);
   const subject = h("input", { type: "text", placeholder: "เช่น Subject_01", pattern: "[A-Za-z0-9_-]+" });
@@ -213,7 +214,9 @@ export function render(root) {
         const a = makeRow(points, subjectId, "webcam", 0);
         angles = { left: a.left, right: a.right };
       }
-      viewer.draw(points, { status, statusColor: color, angles });
+      const joints = points ? jointAngles(points) : null;
+      anglePanel.update(joints);
+      viewer.draw(points, { status, statusColor: color, angles, joints });
       counter.textContent = `บันทึกแล้ว ${state.rows.length} เฟรม`;
     }
     await saveSession(fileName, state.rows, log);
@@ -237,7 +240,9 @@ export function render(root) {
           rows.push(r.row);
           angles = { left: r.left, right: r.right };
         }
-        viewer.draw(points, { status: `Video: ${idx}/${total} | Auto-Label: ${label}`, statusColor: "#22c55e", angles });
+        const joints = points ? jointAngles(points) : null;
+        anglePanel.update(joints);
+        viewer.draw(points, { status: `Video: ${idx}/${total} | Auto-Label: ${label}`, statusColor: "#22c55e", angles, joints });
         counter.textContent = `เฟรม ${idx}/${total} · บันทึก ${rows.length}`;
       },
     });
@@ -276,6 +281,8 @@ export function render(root) {
       h("div", { class: "row" }, btnStart, btnStop, counter)),
     webcamKeys, pauseBtn,
     viewer.el,
+    h("div", { class: "box" }, h("strong", {}, "มุมข้อต่อ (องศา)"), anglePanel.el,
+      h("div", { class: "muted" }, "แสดงผลเท่านั้น ไม่ได้บันทึกมุมเข่าและไหล่ลง CSV · เข่ายืดตรงใกล้ 180° · ไหล่ = มุมระหว่างแขนท่อนบนกับลำตัว แขนแนบลำตัวใกล้ 0°")),
     logEl,
   );
 

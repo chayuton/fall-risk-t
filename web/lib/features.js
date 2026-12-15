@@ -6,6 +6,11 @@ export const CONNECTIONS = [
   [23, 24], [23, 25], [24, 26],
 ];
 
+// จุดเพิ่มเติมสำหรับแสดงมุมเข่าและไหล่เท่านั้น (ศอก 13/14, ข้อเท้า 27/28)
+// ไม่ใช้เป็นฟีเจอร์ของโมเดล จึงไม่กระทบรูปแบบ CSV หรือโมเดลที่เทรนไว้
+export const DISPLAY_LANDMARKS = [13, 14, 27, 28];
+export const DISPLAY_CONNECTIONS = [[11, 13], [12, 14], [25, 27], [26, 28]];
+
 // มุม 3 มิติ a-b-c (องศา) เหมือน AngleCalculator.calculate_angle_3d
 export function angle3d(a, b, c) {
   const u = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -40,15 +45,43 @@ export function extractPoints(result) {
   const lms = result?.landmarks?.[0];
   if (!lms) return null;
   const wlms = result.worldLandmarks?.[0];
-  for (const idx of TARGET_LANDMARKS) {
+  const extra = { norm: {}, world: {} };
+  for (const idx of [...TARGET_LANDMARKS, ...DISPLAY_LANDMARKS]) {
     const lm = lms[idx];
     if (lm && (lm.visibility ?? 1) > 0.5) {
-      norm[idx] = [lm.x, lm.y, lm.z];
       const w = wlms?.[idx];
-      world[idx] = w ? [w.x, w.y, w.z] : [lm.x, lm.y, lm.z];
+      const dst = TARGET_LANDMARKS.includes(idx) ? { norm, world } : extra;
+      dst.norm[idx] = [lm.x, lm.y, lm.z];
+      dst.world[idx] = w ? [w.x, w.y, w.z] : [lm.x, lm.y, lm.z];
     }
   }
-  return { norm, world };
+  return { norm, world, extra };
+}
+
+// ตำแหน่งจุด (norm หรือ world) รวมจุดเพิ่มเติมสำหรับแสดงผล
+export function pointOf(points, idx, space = "norm") {
+  return points?.[space]?.[idx] ?? points?.extra?.[space]?.[idx];
+}
+
+// มุมข้อต่อสำหรับแสดงผล (องศา) ค่าไหนคำนวณไม่ได้เพราะมองไม่เห็นจุดจะเป็น null
+//  สะโพก = ไหล่-สะโพก-เข่า (ค่าเดียวกับ left_angle/right_angle ใน CSV)
+//  เข่า  = สะโพก-เข่า-ข้อเท้า (ยืดตรงใกล้ 180)
+//  ไหล่  = ศอก-ไหล่-สะโพก (แขนแนบลำตัวใกล้ 0 ยกแขนขึ้นค่าเพิ่ม)
+export const JOINT_ANGLES = {
+  hipL: [11, 23, 25], hipR: [12, 24, 26],
+  kneeL: [23, 25, 27], kneeR: [24, 26, 28],
+  shoulderL: [13, 11, 23], shoulderR: [14, 12, 24],
+};
+
+export function jointAngles(points) {
+  const out = {};
+  for (const [name, [a, b, c]] of Object.entries(JOINT_ANGLES)) {
+    const pa = pointOf(points, a, "world");
+    const pb = pointOf(points, b, "world");
+    const pc = pointOf(points, c, "world");
+    out[name] = pa && pb && pc ? angle3d(pa, pb, pc) : null;
+  }
+  return out;
 }
 
 export function isValidPose(points) {

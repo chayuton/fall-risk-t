@@ -104,3 +104,10 @@ ol.diag li { margin-bottom: 10px; }
 .scroll { max-height: 420px; overflow: auto; border-radius: 8px; }
 .scroll table.grid { margin: 0; }
 .scroll thead th { position: sticky; top: 0; background: #1e293b; }
+
+/* ตารางมุมข้อต่อ ซ้าย/ขวา */
+table.angles { border-collapse: collapse; margin: 8px 0; font-size: 0.95rem; }
+table.angles th, table.angles td { padding: 3px 12px; text-align: right; border-bottom: 1px solid #334155; }
+table.angles th { color: #94a3b8; font-weight: normal; text-align: left; }
+table.angles thead th { text-align: right; }
+table.angles td.num { font-variant-numeric: tabular-nums; color: #e2e8f0; min-width: 64px; }
