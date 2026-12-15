@@ -110,3 +110,23 @@ fall-detection-system/
 ---
 **ผู้พัฒนา:** [ทินกฤต อมรบุตร/tinarmon]  
 **เวอร์ชันปรับปรุงความเสถียร:** Antigravity AI Pair Programmer
+---
+
+## 🌐 เว็บเวอร์ชัน (Vercel)
+
+โฟลเดอร์ `web/` เป็นหน้าเว็บแบบ Static ที่รันการตรวจจับทั้งหมดในเบราว์เซอร์ของผู้ใช้ (กล้อง → MediaPipe Pose JS → โมเดล GRU ที่เขียนด้วย JavaScript) จึง Deploy บน Vercel ได้โดยไม่ต้องมีเซิร์ฟเวอร์ Python และภาพจากกล้องไม่ถูกส่งออกจากเครื่อง
+
+* `vercel.json` บอก Vercel ให้เสิร์ฟโฟลเดอร์ `web/` และคัดลอก `assets/pose_landmarker_full.task` ตอน build
+* `.vercelignore` ตัดโค้ด Python ฝั่งเดสก์ท็อปออกจากการ Deploy
+* เมื่อเทรนโมเดลใหม่ ให้รัน `python tools/export_web_model.py` เพื่ออัปเดต `web/models/fall_model.json`
+
+ทดสอบบนเครื่อง:
+
+```bash
+mkdir -p web/models && cp assets/pose_landmarker_full.task web/models/
+python -m http.server 8000 -d web
+# เปิด http://localhost:8000
+```
+
+> [!WARNING]
+> `assets/fall_model.keras` ปัจจุบันรับข้อมูล **14 ฟีเจอร์** ต่อเฟรม แต่ `collect_data.py` / `live_inference.py` สร้าง **20 ฟีเจอร์** (มุม 2 + x,y,z 6 จุด) ทำให้ `live_inference.py` ใช้โมเดลนี้ไม่ได้ ควรเทรนโมเดลใหม่จากข้อมูลชุดปัจจุบัน ระหว่างนี้เว็บจะใช้ มุม 2 + x,y 6 จุด เป็นการชั่วคราว

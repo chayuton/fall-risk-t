@@ -1,0 +1,68 @@
+// คำนวณฟีเจอร์ให้ตรงกับฝั่ง Python (core/angle_calculator.py และ core/pose_estimator.py)
+
+export const TARGET_LANDMARKS = [11, 12, 23, 24, 25, 26];
+export const CONNECTIONS = [
+  [11, 12], [11, 23], [12, 24],
+  [23, 24], [23, 25], [24, 26],
+];
+
+// มุม 3 มิติ a-b-c (องศา) เหมือน AngleCalculator.calculate_angle_3d
+export function angle3d(a, b, c) {
+  const u = [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const v = [c[0] - b[0], c[1] - b[1], c[2] - b[2]];
+  const nu = Math.hypot(...u);
+  const nv = Math.hypot(...v);
+  if (nu === 0 || nv === 0) return 180;
+  let cos = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (nu * nv);
+  cos = Math.min(1, Math.max(-1, cos));
+  return (Math.acos(cos) * 180) / Math.PI;
+}
+
+// พิกัดสัมพัทธ์กับกึ่งกลางสะโพก หารด้วยความยาวลำตัว เหมือน get_relative_features
+// dims = 3 -> (x, y, z) 18 ค่า, dims = 2 -> (x, y) 12 ค่า
+export function relativeFeatures(norm, dims = 3) {
+  const mid = (i, j) => [0, 1, 2].map((k) => (norm[i][k] + norm[j][k]) / 2);
+  const hc = mid(23, 24);
+  const sc = mid(11, 12);
+  let torso = Math.hypot(sc[0] - hc[0], sc[1] - hc[1], sc[2] - hc[2]);
+  if (torso === 0) torso = 1;
+  const out = [];
+  for (const idx of TARGET_LANDMARKS) {
+    for (let k = 0; k < dims; k++) out.push((norm[idx][k] - hc[k]) / torso);
+  }
+  return out;
+}
+
+// แปลงผลจาก MediaPipe เป็นจุดที่มองเห็นได้ (visibility > 0.5) เหมือน PoseEstimator.process_frame
+export function extractPoints(result) {
+  const norm = {};
+  const world = {};
+  const lms = result?.landmarks?.[0];
+  if (!lms) return null;
+  const wlms = result.worldLandmarks?.[0];
+  for (const idx of TARGET_LANDMARKS) {
+    const lm = lms[idx];
+    if (lm && (lm.visibility ?? 1) > 0.5) {
+      norm[idx] = [lm.x, lm.y, lm.z];
+      const w = wlms?.[idx];
+      world[idx] = w ? [w.x, w.y, w.z] : [lm.x, lm.y, lm.z];
+    }
+  }
+  return { norm, world };
+}
+
+export function isValidPose(points) {
+  return !!points && TARGET_LANDMARKS.every((k) => k in points.norm && k in points.world);
+}
+
+// ฟีเจอร์รายเฟรมตามจำนวนที่โมเดลต้องการ
+//  20 = มุม 2 ค่า + (x,y,z) 6 จุด  -> ตรงกับ collect_data.py ปัจจุบัน
+//  14 = มุม 2 ค่า + (x,y) 6 จุด    -> โมเดลรุ่นเก่า (เดาจากขนาด input)
+export function frameFeatures(points, numFeatures) {
+  const left = angle3d(points.world[11], points.world[23], points.world[25]);
+  const right = angle3d(points.world[12], points.world[24], points.world[26]);
+  const base = [left / 180, right / 180];
+  if (numFeatures === 20) return { left, right, features: base.concat(relativeFeatures(points.norm, 3)) };
+  if (numFeatures === 14) return { left, right, features: base.concat(relativeFeatures(points.norm, 2)) };
+  throw new Error(`ยังไม่รองรับโมเดลที่ใช้ ${numFeatures} ฟีเจอร์`);
+}
