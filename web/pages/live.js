@@ -8,6 +8,7 @@ import { files } from "../lib/store.js";
 import { h, download, nextFrame } from "../lib/util.js";
 import { Viewer, cameraSettings } from "../lib/viewer.js";
 import { cameraSupportProblem } from "../lib/camera.js";
+import { setInputFiles, takeHandoff } from "../lib/samples.js";
 
 const LIVE_FILE = "live_collected_data.csv";
 
@@ -209,13 +210,21 @@ export function render(root) {
   document.addEventListener("keydown", onKey);
 
   getLandmarker().catch(() => {}); // โหลด MediaPipe ล่วงหน้า
-  loadActiveModel().then(({ model: m, source }) => {
+  const modelReady = loadActiveModel().then(({ model: m, source }) => {
     model = m;
     info.model.textContent = `${source === "trained" ? "เทรนในเว็บ" : "fall_model.keras"} (${m.numFeatures} ฟีเจอร์)`;
     const n = modelNote(m);
     if (n) { note.hidden = false; note.textContent = n; }
   }).catch((e) => (info.model.textContent = `โหลดไม่สำเร็จ: ${e.message}`));
   files.get("live", LIVE_FILE).then((f) => f && (info.rows.textContent = String(parseCSV(f.text).rows.length)));
+
+  // วิดีโอตัวอย่างจากหน้า "ติดตั้งข้อมูลทดสอบ": เล่นวนซ้ำแทนภาพจากกล้อง
+  const sample = takeHandoff("live");
+  if (sample?.video) {
+    tester.value = sample.subjectId;
+    setInputFiles(fileInput, [sample.video]);
+    modelReady.then(() => fileInput.dispatchEvent(new Event("change")));
+  }
 
   root.append(
     h("h2", {}, "4. ตรวจจับความเสี่ยงแบบเรียลไทม์ (Real-time Tracking)"),

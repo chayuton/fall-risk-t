@@ -7,6 +7,7 @@ import { files } from "../lib/store.js";
 import { h, logger, stampCompact, stampRow, nextFrame } from "../lib/util.js";
 import { Viewer, cameraSettings } from "../lib/viewer.js";
 import { cameraSupportProblem } from "../lib/camera.js";
+import { setInputFiles, takeHandoff } from "../lib/samples.js";
 
 const FALL_WORDS = ["fall", "slip", "trip", "collapse"];
 const VIDEO_STEP = 1 / 30; // ประมวลผลวิดีโอทีละเฟรม (30 fps)
@@ -277,6 +278,19 @@ export function render(root) {
     viewer.el,
     logEl,
   );
+
+  // วิดีโอตัวอย่างที่ส่งมาจากหน้า "ติดตั้งข้อมูลทดสอบ": ตั้งค่าเหมือนผู้ใช้เลือกโหมด Bulk เอง
+  const sample = takeHandoff("collect");
+  if (sample?.videos?.length) {
+    subject.value = sample.subjectId;
+    sourceSel.value = "bulk";
+    sourceSel.dispatchEvent(new Event("change"));
+    setInputFiles(bulkInput, sample.videos);
+    labelModeSel.value = "auto";
+    labelModeSel.dispatchEvent(new Event("change"));
+    log(`เตรียมวิดีโอตัวอย่าง ${sample.videos.length} คลิปจาก GMDCSA-24 ไว้แล้ว: ${sample.videos.map((f) => f.name).join(", ")}`, "ok");
+    log("กด \"เริ่ม\" เพื่อสกัดท่าทาง คลิปที่ชื่อมี Fall จะได้ Label 1 ทั้งคลิป คลิปอื่นได้ 0");
+  }
 
   return () => {
     if (state) state.stop = true;

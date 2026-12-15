@@ -5,6 +5,7 @@ import { files } from "../lib/store.js";
 import { h } from "../lib/util.js";
 import { cameraSupportProblem, permissionState } from "../lib/camera.js";
 import { Viewer, cameraSettings, listCameras } from "../lib/viewer.js";
+import { installedSamples } from "../lib/samples.js";
 
 export function render(root) {
   const list = h("ol", { class: "diag" });
@@ -30,6 +31,10 @@ export function render(root) {
     add("Raw Data (data/raw)", raw ? "ok" : "info", `พบไฟล์เซสชันดิบ ${raw} ไฟล์`);
     const clean = await count("clean");
     add("Clean Data (data/clean)", clean ? "ok" : "info", clean ? `พบไฟล์เซสชันสะอาด ${clean} ไฟล์` : "ยังไม่มีการทำความสะอาดข้อมูล (ใช้เมนู 6)");
+    const samples = await installedSamples();
+    add("ข้อมูลทดสอบ (GMDCSA-24)", "info", samples.raw.length
+      ? `ติดตั้งแล้ว: data/raw ${samples.raw.length} ไฟล์ · data/clean ${samples.clean.length} ไฟล์`
+      : "ยังไม่ได้ติดตั้ง (ใช้หน้า ติดตั้งข้อมูลทดสอบ)");
     const problem = cameraSupportProblem();
     const perm = await permissionState();
     const cams = await listCameras();

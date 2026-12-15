@@ -1,0 +1,3086 @@
+{
+ "name": "GMDCSA-24",
+ "title": "GMDCSA-24: A Dataset for Human Fall Detection in Videos",
+ "license": "MIT",
+ "copyright": "Copyright (c) 2024 Ekram Alam",
+ "source": "https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos",
+ "commit": "5abac7693229900cf80f722e878fbb119211fc1c",
+ "doi": [
+  "10.1016/j.dib.2024.110892",
+  "10.5281/zenodo.12921216"
+ ],
+ "citation": "E. Alam, A. Sufian, P. Dutta, M. Leo, and I. A. Hameed, \"GMDCSA-24: A dataset for human fall detection in videos,\" Data in Brief, vol. 57, Art. no. 110892, 2024, doi: 10.1016/j.dib.2024.110892.",
+ "built": "2026-12-15",
+ "extraction": {
+  "script": "tools/build_sample_data.py",
+  "pipeline": "core/pose_estimator.py + core/angle_calculator.py (collect_data.py)",
+  "poseModel": "pose_landmarker_full.task",
+  "mediapipe": "0.10.33",
+  "minDetectionConfidence": 0.5,
+  "minPresenceConfidence": 0.5,
+  "minTrackingConfidence": 0.5,
+  "labels": "Fall clips: 1 inside the annotated Falling interval, 0 elsewhere. ADL clips: 0.",
+  "decimals": 6
+ },
+ "header": [
+  "timestamp",
+  "subject_id",
+  "input_source",
+  "label",
+  "left_angle",
+  "right_angle",
+  "x11",
+  "y11",
+  "z11",
+  "x12",
+  "y12",
+  "z12",
+  "x23",
+  "y23",
+  "z23",
+  "x24",
+  "y24",
+  "z24",
+  "x25",
+  "y25",
+  "z25",
+  "x26",
+  "y26",
+  "z26"
+ ],
+ "files": [
+  {
+   "file": "S1_Fall.csv",
+   "subject": 1,
+   "subjectId": "GMDCSA24_S1",
+   "cls": "Fall",
+   "clips": 16,
+   "rows": 1614,
+   "fallRows": 805
+  },
+  {
+   "file": "S1_ADL.csv",
+   "subject": 1,
+   "subjectId": "GMDCSA24_S1",
+   "cls": "ADL",
+   "clips": 16,
+   "rows": 2517,
+   "fallRows": 0
+  },
+  {
+   "file": "S2_Fall.csv",
+   "subject": 2,
+   "subjectId": "GMDCSA24_S2",
+   "cls": "Fall",
+   "clips": 25,
+   "rows": 2623,
+   "fallRows": 1279
+  },
+  {
+   "file": "S2_ADL.csv",
+   "subject": 2,
+   "subjectId": "GMDCSA24_S2",
+   "cls": "ADL",
+   "clips": 23,
+   "rows": 3182,
+   "fallRows": 0
+  },
+  {
+   "file": "S3_Fall.csv",
+   "subject": 3,
+   "subjectId": "GMDCSA24_S3",
+   "cls": "Fall",
+   "clips": 21,
+   "rows": 2071,
+   "fallRows": 1232
+  },
+  {
+   "file": "S3_ADL.csv",
+   "subject": 3,
+   "subjectId": "GMDCSA24_S3",
+   "cls": "ADL",
+   "clips": 22,
+   "rows": 3644,
+   "fallRows": 0
+  },
+  {
+   "file": "S4_Fall.csv",
+   "subject": 4,
+   "subjectId": "GMDCSA24_S4",
+   "cls": "Fall",
+   "clips": 17,
+   "rows": 1606,
+   "fallRows": 918
+  },
+  {
+   "file": "S4_ADL.csv",
+   "subject": 4,
+   "subjectId": "GMDCSA24_S4",
+   "cls": "ADL",
+   "clips": 20,
+   "rows": 3782,
+   "fallRows": 0
+  }
+ ],
+ "clips": [
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "01.mp4",
+   "source": "S1_Fall_01.mp4",
+   "description": "Falling from sitting on the chair to the ground. Left side Fall. Full body not visible",
+   "annotation": "Falling (SW)[3.4 to 6]; Sitting[0 to 3.4]",
+   "fall": [
+    [
+     3.4,
+     6.0
+    ]
+   ],
+   "duration": 6.87,
+   "fps": 29.568,
+   "frames": 203,
+   "rows": 116,
+   "fallRows": 15,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/01.mp4",
+   "bytes": 6891695
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "02.mp4",
+   "source": "S1_Fall_02.mp4",
+   "description": "Falling from sitting on the chair to the ground. Left side Fall. Full body not visible",
+   "annotation": "Falling (SW)[1.9 to 6]; Sitting[0 to 1.9]",
+   "fall": [
+    [
+     1.9,
+     6.0
+    ]
+   ],
+   "duration": 6.37,
+   "fps": 29.673,
+   "frames": 189,
+   "rows": 67,
+   "fallRows": 10,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/02.mp4",
+   "bytes": 6422328
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "03.mp4",
+   "source": "S1_Fall_03.mp4",
+   "description": "Falling from sitting on the chair to the ground. Left side fall",
+   "annotation": "Falling (SW)[2.5 to 5]; Sitting[0 to 2.5]",
+   "fall": [
+    [
+     2.5,
+     5.0
+    ]
+   ],
+   "duration": 5.92,
+   "fps": 29.722,
+   "frames": 176,
+   "rows": 101,
+   "fallRows": 14,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/03.mp4",
+   "bytes": 6030324
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "04.mp4",
+   "source": "S1_Fall_04.mp4",
+   "description": "Falling from sitting on the chair to the ground. Right side fall",
+   "annotation": "Falling (SW)[2.3 to 4]; Sitting[0 to 2.2]",
+   "fall": [
+    [
+     2.3,
+     4.0
+    ]
+   ],
+   "duration": 4.96,
+   "fps": 29.428,
+   "frames": 146,
+   "rows": 133,
+   "fallRows": 39,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/04.mp4",
+   "bytes": 4966884
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "05.mp4",
+   "source": "S1_Fall_05.mp4",
+   "description": "Walking to falling. Right side fall",
+   "annotation": "Falling (SW)[1.8 to 5]:; Walking[0 to 1.8]",
+   "fall": [
+    [
+     1.8,
+     5.0
+    ]
+   ],
+   "duration": 5.86,
+   "fps": 29.705,
+   "frames": 174,
+   "rows": 156,
+   "fallRows": 81,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/05.mp4",
+   "bytes": 5872655
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "06.mp4",
+   "source": "S1_Fall_06.mp4",
+   "description": "Walking to falling. Right side fall",
+   "annotation": "Falling (SW)[2.2 to 5]; Walking[0 to 2.1]",
+   "fall": [
+    [
+     2.2,
+     5.0
+    ]
+   ],
+   "duration": 5.7,
+   "fps": 29.664,
+   "frames": 169,
+   "rows": 78,
+   "fallRows": 15,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/06.mp4",
+   "bytes": 5830074
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "07.mp4",
+   "source": "S1_Fall_07.mp4",
+   "description": "Walking to falling. Right side fall",
+   "annotation": "Falling (SW)[1.1 to 5]; Walking[0 to 1]",
+   "fall": [
+    [
+     1.1,
+     5.0
+    ]
+   ],
+   "duration": 5.15,
+   "fps": 29.689,
+   "frames": 153,
+   "rows": 61,
+   "fallRows": 33,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/07.mp4",
+   "bytes": 5078892
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "08.mp4",
+   "source": "S1_Fall_08.mp4",
+   "description": "Walking to falling. Left side fall",
+   "annotation": "Falling (FW)[0.8 to 4]; Walking[0 to 0.8]",
+   "fall": [
+    [
+     0.8,
+     4.0
+    ]
+   ],
+   "duration": 4.35,
+   "fps": 29.632,
+   "frames": 129,
+   "rows": 127,
+   "fallRows": 94,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/08.mp4",
+   "bytes": 4343049
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "09.mp4",
+   "source": "S1_Fall_09.mp4",
+   "description": "Standing position to falling. Forward Fall. Full body (head) not visible",
+   "annotation": "Falling (FW)[0.7 to 4]; Standing[0 to 0.6]",
+   "fall": [
+    [
+     0.7,
+     4.0
+    ]
+   ],
+   "duration": 4.48,
+   "fps": 29.231,
+   "frames": 131,
+   "rows": 51,
+   "fallRows": 27,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/09.mp4",
+   "bytes": 4585785
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "10.mp4",
+   "source": "S1_Fall_10.mp4",
+   "description": "Standing position to falling. Forward Fall. Full body (right eye) not visible",
+   "annotation": "Falling (FW)[0.7 to 4]; Standing[0 to 0.7]",
+   "fall": [
+    [
+     0.7,
+     4.0
+    ]
+   ],
+   "duration": 4.5,
+   "fps": 29.573,
+   "frames": 133,
+   "rows": 44,
+   "fallRows": 22,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/10.mp4",
+   "bytes": 4346206
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "11.mp4",
+   "source": "S1_Fall_11.mp4",
+   "description": "Standing position to falling",
+   "annotation": "Falling (BW)[1 to 6]; Standing[0 to 1]",
+   "fall": [
+    [
+     1.0,
+     6.0
+    ]
+   ],
+   "duration": 6.1,
+   "fps": 29.685,
+   "frames": 181,
+   "rows": 181,
+   "fallRows": 149,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/11.mp4",
+   "bytes": 5961144
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "12.mp4",
+   "source": "S1_Fall_12.mp4",
+   "description": "Standing position to falling. Backward Fall",
+   "annotation": "Falling (BW)[1.9 to 6]; Standing[0 to 1.8]",
+   "fall": [
+    [
+     1.9,
+     6.0
+    ]
+   ],
+   "duration": 6.83,
+   "fps": 29.268,
+   "frames": 200,
+   "rows": 200,
+   "fallRows": 120,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/12.mp4",
+   "bytes": 6599379
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "13.mp4",
+   "source": "S1_Fall_13.mp4",
+   "description": "Standing position to falling. Backward fall. Full body (head) is not visible",
+   "annotation": "Falling (BW)[0.4 to 4]; Standing[0 to 0.3]",
+   "fall": [
+    [
+     0.4,
+     4.0
+    ]
+   ],
+   "duration": 4.32,
+   "fps": 29.62,
+   "frames": 128,
+   "rows": 44,
+   "fallRows": 32,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/13.mp4",
+   "bytes": 1389022
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "14.mp4",
+   "source": "S1_Fall_14.mp4",
+   "description": "Standing position to falling. Backward fall. Full body (both ankles) is not visible",
+   "annotation": "Falling (BW) [0.3 to 5]; Standing [0 to 0.2]",
+   "fall": [
+    [
+     0.3,
+     5.0
+    ]
+   ],
+   "duration": 5.7,
+   "fps": 29.663,
+   "frames": 169,
+   "rows": 57,
+   "fallRows": 47,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/14.mp4",
+   "bytes": 1887607
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "15.mp4",
+   "source": "S1_Fall_15.mp4",
+   "description": "Sitting on the chair (side view) to right side fall",
+   "annotation": "Falling (SW) [1.8 to 6] ; Sitting [0 to 2]",
+   "fall": [
+    [
+     1.8,
+     6.0
+    ]
+   ],
+   "duration": 6.0,
+   "fps": 29.659,
+   "frames": 178,
+   "rows": 78,
+   "fallRows": 69,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/15.mp4",
+   "bytes": 2004556
+  },
+  {
+   "subject": 1,
+   "cls": "Fall",
+   "file": "16.mp4",
+   "source": "S1_Fall_16.mp4",
+   "description": "Sitting on the chair (side view) to the left side fall",
+   "annotation": "Falling (SW) [ 2.8 to 6]; Sitting [0 to 2.9]",
+   "fall": [
+    [
+     2.8,
+     6.0
+    ]
+   ],
+   "duration": 6.1,
+   "fps": 29.685,
+   "frames": 181,
+   "rows": 120,
+   "fallRows": 38,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/Fall/16.mp4",
+   "bytes": 6016916
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "01.mp4",
+   "source": "S1_ADL_01.mp4",
+   "description": "Sitting on the bed to sleeping right side on the bed. Face towards camera",
+   "annotation": "Sitting[0 to 1]; Sleeping[2 to 8]",
+   "fall": [],
+   "duration": 8.27,
+   "fps": 29.612,
+   "frames": 245,
+   "rows": 243,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/01.mp4",
+   "bytes": 8013673
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "02.mp4",
+   "source": "S1_ADL_02.mp4",
+   "description": "Sitting on the bed to sleeping left side on the bed. Face towards the camera",
+   "annotation": "Sitting[0 to 0.5]; Sleeping[1.5 to 6]",
+   "fall": [],
+   "duration": 6.69,
+   "fps": 29.598,
+   "frames": 198,
+   "rows": 197,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/02.mp4",
+   "bytes": 6670980
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "03.mp4",
+   "source": "S1_ADL_03.mp4",
+   "description": "Sitting on the bed to sleeping left side on the bed. Face towards the ceiling",
+   "annotation": "Sitting[0 to 0.5]; Sleeping[1 to 6]",
+   "fall": [],
+   "duration": 6.69,
+   "fps": 29.748,
+   "frames": 199,
+   "rows": 87,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/03.mp4",
+   "bytes": 6595428
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "04.mp4",
+   "source": "S1_ADL_04.mp4",
+   "description": "From sleeping left side on the bed (Face towards the ceiling) to sitting on the bed",
+   "annotation": "Sitting[2.5 to 5]; Sleeping[0 to 1.5]",
+   "fall": [],
+   "duration": 5.81,
+   "fps": 29.263,
+   "frames": 170,
+   "rows": 108,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/04.mp4",
+   "bytes": 5936086
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "05.mp4",
+   "source": "S1_ADL_05.mp4",
+   "description": "Coming to the bed and reading book in the sitting position. Front view of the subject. One leg folded",
+   "annotation": "Reading[6 to 10]; Sitting[3 to 10]; Walking[1 to 3]",
+   "fall": [],
+   "duration": 10.55,
+   "fps": 29.775,
+   "frames": 314,
+   "rows": 235,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/05.mp4",
+   "bytes": 10369324
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "06.mp4",
+   "source": "S1_ADL_06.mp4",
+   "description": "Sitting on the bed (front view) to reading the book while supporting towards the wall. Side view",
+   "annotation": "Reading[3 to 12]; Sitting[0 to 2]",
+   "fall": [],
+   "duration": 12.23,
+   "fps": 29.774,
+   "frames": 364,
+   "rows": 72,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/06.mp4",
+   "bytes": 12423009
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "07.mp4",
+   "source": "S1_ADL_07.mp4",
+   "description": "Reading book while sitting on the chair; Front view;Leg straight",
+   "annotation": "Reading[0 to 5.5]; Sitting[0 to 7]",
+   "fall": [],
+   "duration": 7.54,
+   "fps": 29.719,
+   "frames": 224,
+   "rows": 224,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/07.mp4",
+   "bytes": 7736760
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "08.mp4",
+   "source": "S1_ADL_08.mp4",
+   "description": "Walking in the room",
+   "annotation": "Walking[0 to 6]",
+   "fall": [],
+   "duration": 6.29,
+   "fps": 29.732,
+   "frames": 187,
+   "rows": 133,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/08.mp4",
+   "bytes": 6306776
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "09.mp4",
+   "source": "S1_ADL_09.mp4",
+   "description": "Reading book while walking in the room",
+   "annotation": "Reading[0 to 4]; Walking[0 to 4]",
+   "fall": [],
+   "duration": 4.99,
+   "fps": 29.438,
+   "frames": 147,
+   "rows": 92,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/09.mp4",
+   "bytes": 4833796
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "10.mp4",
+   "source": "S1_ADL_10.mp4",
+   "description": "Reading book while walking in the room",
+   "annotation": "Reading[0 to 2.5]; Walking[0 to 3]",
+   "fall": [],
+   "duration": 3.92,
+   "fps": 29.328,
+   "frames": 115,
+   "rows": 87,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/10.mp4",
+   "bytes": 3847178
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "11.mp4",
+   "source": "S1_ADL_11.mp4",
+   "description": "Walking to sitting on the chair and then reading book",
+   "annotation": "Reading[5 to 9]; Sitting[3 to 9]; Walking[0 to 2]",
+   "fall": [],
+   "duration": 9.31,
+   "fps": 29.742,
+   "frames": 277,
+   "rows": 268,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/11.mp4",
+   "bytes": 9299982
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "12.mp4",
+   "source": "S1_ADL_12.mp4",
+   "description": "Reading book while sitting on the chair to stand up and keeping the book on the chair and going out of the room",
+   "annotation": "Reading[0 to 2.5]; Sitting[0 to 3.3]; Standing[3.3 to 5];Walking[5 to 7];",
+   "fall": [],
+   "duration": 7.33,
+   "fps": 29.743,
+   "frames": 218,
+   "rows": 202,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/12.mp4",
+   "bytes": 7715103
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "13.mp4",
+   "source": "S1_ADL_13.mp4",
+   "description": "Walking to sitting on the chair (side view)",
+   "annotation": "Sitting[3 to 6]; Walking[0 to 2.5]",
+   "fall": [],
+   "duration": 6.31,
+   "fps": 29.656,
+   "frames": 187,
+   "rows": 176,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/13.mp4",
+   "bytes": 6219096
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "14.mp4",
+   "source": "S1_ADL_14.mp4",
+   "description": "Sitting on the chair (side view) to walking",
+   "annotation": "Sitting[0 to 1]; Standing[4.7 to 5]; Walking[1.6 to 4.7]",
+   "fall": [],
+   "duration": 5.86,
+   "fps": 29.534,
+   "frames": 173,
+   "rows": 121,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/14.mp4",
+   "bytes": 5850069
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "15.mp4",
+   "source": "S1_ADL_15.mp4",
+   "description": "Walking to picking a mobile phone from the ground and then sitting on the chair",
+   "annotation": "Sitting[4 to 7]; Walking[0 to 1.5]",
+   "fall": [],
+   "duration": 7.17,
+   "fps": 29.571,
+   "frames": 212,
+   "rows": 174,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/15.mp4",
+   "bytes": 7233079
+  },
+  {
+   "subject": 1,
+   "cls": "ADL",
+   "file": "16.mp4",
+   "source": "S1_ADL_16.mp4",
+   "description": "Picking the mobile phone from the ground while sitting on the chair",
+   "annotation": "Sitting[0 to 3]",
+   "fall": [],
+   "duration": 3.52,
+   "fps": 29.534,
+   "frames": 104,
+   "rows": 98,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%201/ADL/16.mp4",
+   "bytes": 3582225
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "01.mp4",
+   "source": "S2_Fall_01.mp4",
+   "description": "Right side fall on the ground",
+   "annotation": "Falling (SW)[1.4 to 6]; Standing[0.4 to 1.2]",
+   "fall": [
+    [
+     1.4,
+     6.0
+    ]
+   ],
+   "duration": 6.37,
+   "fps": 29.836,
+   "frames": 190,
+   "rows": 190,
+   "fallRows": 138,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/01.mp4",
+   "bytes": 6472725
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "02.mp4",
+   "source": "S2_Fall_02.mp4",
+   "description": "Right side fall on the ground after walking",
+   "annotation": "Falling (SW)[2.7 to 8]; Walking[0 to 2.6]",
+   "fall": [
+    [
+     2.7,
+     8.0
+    ]
+   ],
+   "duration": 8.45,
+   "fps": 29.83,
+   "frames": 252,
+   "rows": 125,
+   "fallRows": 70,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/02.mp4",
+   "bytes": 8595129
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "03.mp4",
+   "source": "S2_Fall_03.mp4",
+   "description": "Forward fall on the bed",
+   "annotation": "Falling (FW)[0 to 7]",
+   "fall": [
+    [
+     0.0,
+     7.0
+    ]
+   ],
+   "duration": 7.04,
+   "fps": 29.823,
+   "frames": 210,
+   "rows": 43,
+   "fallRows": 43,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/03.mp4",
+   "bytes": 7202590
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "04.mp4",
+   "source": "S2_Fall_04.mp4",
+   "description": "Seeing outside the window then backward fall",
+   "annotation": "Falling (BW)[3.3 to 10]; Standing[0 to 3.1]",
+   "fall": [
+    [
+     3.3,
+     10.0
+    ]
+   ],
+   "duration": 10.21,
+   "fps": 29.874,
+   "frames": 305,
+   "rows": 228,
+   "fallRows": 148,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/04.mp4",
+   "bytes": 10581582
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "05.mp4",
+   "source": "S2_Fall_05.mp4",
+   "description": "Left side fall (face hidden by hand)",
+   "annotation": "Falling (SW)[0.8 to 4]; Standing[0 to 0.7]",
+   "fall": [
+    [
+     0.8,
+     4.0
+    ]
+   ],
+   "duration": 4.53,
+   "fps": 29.814,
+   "frames": 135,
+   "rows": 37,
+   "fallRows": 25,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/05.mp4",
+   "bytes": 4740489
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "06.mp4",
+   "source": "S2_Fall_06.mp4",
+   "description": "Walking while seeing the mobile phone then fall backward (left hand not fully in the frame)",
+   "annotation": "Falling (BW)[2.1 to 6]; Walking[0 to 1.9]",
+   "fall": [
+    [
+     2.1,
+     6.0
+    ]
+   ],
+   "duration": 6.5,
+   "fps": 29.864,
+   "frames": 194,
+   "rows": 48,
+   "fallRows": 39,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/06.mp4",
+   "bytes": 6640674
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "07.mp4",
+   "source": "S2_Fall_07.mp4",
+   "description": "Falling (forward) after trying to pick the bottle from the ground",
+   "annotation": "Falling (FW)[2 to 4]; Standing[0 to 1.7]",
+   "fall": [
+    [
+     2.0,
+     4.0
+    ]
+   ],
+   "duration": 4.53,
+   "fps": 29.814,
+   "frames": 135,
+   "rows": 79,
+   "fallRows": 23,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/07.mp4",
+   "bytes": 4719515
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "08.mp4",
+   "source": "S2_Fall_08.mp4",
+   "description": "Reading a newspaper in the sitting position on the ground then falling backward",
+   "annotation": "Falling (BW)[3.2 to 6]; Reading[0 to 2.1]; Sitting[0 to 3]",
+   "fall": [
+    [
+     3.2,
+     6.0
+    ]
+   ],
+   "duration": 6.06,
+   "fps": 29.847,
+   "frames": 181,
+   "rows": 84,
+   "fallRows": 80,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/08.mp4",
+   "bytes": 6240049
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "09.mp4",
+   "source": "S2_Fall_09.mp4",
+   "description": "Falling backward after walking",
+   "annotation": "Falling (BW)[1.8 to 5]; Walking[0 to 1.7]",
+   "fall": [
+    [
+     1.8,
+     5.0
+    ]
+   ],
+   "duration": 5.6,
+   "fps": 29.821,
+   "frames": 167,
+   "rows": 29,
+   "fallRows": 13,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/09.mp4",
+   "bytes": 5848366
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "10.mp4",
+   "source": "S2_Fall_10.mp4",
+   "description": "Right side fall then backward",
+   "annotation": "Falling (BW)[2 to 4]; Falling (SW)[4 to 11]; Walking[0 to 1.8]",
+   "fall": [
+    [
+     2.0,
+     4.0
+    ],
+    [
+     4.0,
+     11.0
+    ]
+   ],
+   "duration": 11.14,
+   "fps": 14.994,
+   "frames": 167,
+   "rows": 3,
+   "fallRows": 3,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/10.mp4",
+   "bytes": 6007745
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "11.mp4",
+   "source": "S2_Fall_11.mp4",
+   "description": "Falling from bed to ground",
+   "annotation": "Falling (BW[5.9 to 10]; Walking[0 to 1.3]",
+   "fall": [
+    [
+     5.9,
+     10.0
+    ]
+   ],
+   "duration": 10.59,
+   "fps": 15.009,
+   "frames": 159,
+   "rows": 60,
+   "fallRows": 34,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/11.mp4",
+   "bytes": 5742412
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "12.mp4",
+   "source": "S2_Fall_12.mp4",
+   "description": "Drinking water from the water bottle then falling backwards",
+   "annotation": "Falling (BW)[6.9 to 12]; Drinking[3.5 to 5.3]; Standing[3.6 to 6.9]; Walking[0 to 3.6]",
+   "fall": [
+    [
+     6.9,
+     12.0
+    ]
+   ],
+   "duration": 12.26,
+   "fps": 15.011,
+   "frames": 184,
+   "rows": 47,
+   "fallRows": 24,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/12.mp4",
+   "bytes": 2393316
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "13.mp4",
+   "source": "S2_Fall_13.mp4",
+   "description": "Falling backward (side view)",
+   "annotation": "Falling (BW)[2.5 to 8]; Standing[0 to 2.5]",
+   "fall": [
+    [
+     2.5,
+     8.0
+    ]
+   ],
+   "duration": 8.9,
+   "fps": 14.951,
+   "frames": 133,
+   "rows": 51,
+   "fallRows": 20,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/13.mp4",
+   "bytes": 1617503
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "14.mp4",
+   "source": "S2_Fall_14.mp4",
+   "description": "Falling backward on the bed",
+   "annotation": "Falling (BW)[3.4 to 11]; Standing[0 to 3.2]",
+   "fall": [
+    [
+     3.4,
+     11.0
+    ]
+   ],
+   "duration": 11.2,
+   "fps": 14.998,
+   "frames": 168,
+   "rows": 57,
+   "fallRows": 17,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/14.mp4",
+   "bytes": 2174567
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "15.mp4",
+   "source": "S2_Fall_15.mp4",
+   "description": "Writing while sitting on the bed; then falling on the ground",
+   "annotation": "Falling (SW)[7.7 to 11]; Sitting[0 to 7.7]; Writing[0 to 4.6]",
+   "fall": [
+    [
+     7.7,
+     11.0
+    ]
+   ],
+   "duration": 11.67,
+   "fps": 29.832,
+   "frames": 348,
+   "rows": 96,
+   "fallRows": 62,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/15.mp4",
+   "bytes": 12004861
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "16.mp4",
+   "source": "S2_Fall_16.mp4",
+   "description": "Walking then falling forward",
+   "annotation": "Falling (FW)[0.8 to 4]; Walking[0 to 0.6]",
+   "fall": [
+    [
+     0.8,
+     4.0
+    ]
+   ],
+   "duration": 4.02,
+   "fps": 29.87,
+   "frames": 120,
+   "rows": 6,
+   "fallRows": 5,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/16.mp4",
+   "bytes": 4208601
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "17.mp4",
+   "source": "S2_Fall_17.mp4",
+   "description": "Walking then falling forward",
+   "annotation": "Falling (FW)[2.5 to 6]; Walking[0 to 2.1]",
+   "fall": [
+    [
+     2.5,
+     6.0
+    ]
+   ],
+   "duration": 6.5,
+   "fps": 29.858,
+   "frames": 194,
+   "rows": 95,
+   "fallRows": 20,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/17.mp4",
+   "bytes": 6754763
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "18.mp4",
+   "source": "S2_Fall_18.mp4",
+   "description": "Picking a water bottle from the ground and drinking water from it then falling forward on the ground",
+   "annotation": "Falling (FW)[9.8 to 11]; Drinking[3.9 to 5.8]; Standing[0 to 2.3]; Walking[2.3 to 4.3]",
+   "fall": [
+    [
+     9.8,
+     11.0
+    ]
+   ],
+   "duration": 11.55,
+   "fps": 29.861,
+   "frames": 345,
+   "rows": 224,
+   "fallRows": 10,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/18.mp4",
+   "bytes": 11908668
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "19.mp4",
+   "source": "S2_Fall_19.mp4",
+   "description": "Eating in standing position then falling forward",
+   "annotation": "Falling (FW)[8.2 to 15]; Eating[0.9 4.6]; Standing[0 to 8.1]",
+   "fall": [
+    [
+     8.2,
+     15.0
+    ]
+   ],
+   "duration": 15.52,
+   "fps": 29.83,
+   "frames": 463,
+   "rows": 239,
+   "fallRows": 186,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/19.mp4",
+   "bytes": 15941844
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "20.mp4",
+   "source": "S2_Fall_20.mp4",
+   "description": "Eating in standing position then falling forward",
+   "annotation": "Falling (FW)[7.9 to 11]; Eating[1.6 to 3.2]; Standing[0 to 7.7]",
+   "fall": [
+    [
+     7.9,
+     11.0
+    ]
+   ],
+   "duration": 11.46,
+   "fps": 29.849,
+   "frames": 342,
+   "rows": 248,
+   "fallRows": 69,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/20.mp4",
+   "bytes": 11795414
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "21.mp4",
+   "source": "S2_Fall_21.mp4",
+   "description": "Standing then falling sideways",
+   "annotation": "Falling (SW)[6.2 to 9]; Standing[0 to 4.9]; Walking[4.9 to 6.1]",
+   "fall": [
+    [
+     6.2,
+     9.0
+    ]
+   ],
+   "duration": 9.49,
+   "fps": 29.822,
+   "frames": 283,
+   "rows": 111,
+   "fallRows": 27,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/21.mp4",
+   "bytes": 9754803
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "22.mp4",
+   "source": "S2_Fall_22.mp4",
+   "description": "Walking then falling forward",
+   "annotation": "Falling (FW)[1.3 to 5]; Walking[0 to 1.2]",
+   "fall": [
+    [
+     1.3,
+     5.0
+    ]
+   ],
+   "duration": 5.2,
+   "fps": 29.8,
+   "frames": 155,
+   "rows": 50,
+   "fallRows": 18,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/22.mp4",
+   "bytes": 5412975
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "23.mp4",
+   "source": "S2_Fall_23.mp4",
+   "description": "Standing then falling sideways",
+   "annotation": "Falling (SW)[3.6 to 7]; Standing[0 to 3.6]",
+   "fall": [
+    [
+     3.6,
+     7.0
+    ]
+   ],
+   "duration": 7.54,
+   "fps": 29.849,
+   "frames": 225,
+   "rows": 96,
+   "fallRows": 21,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/23.mp4",
+   "bytes": 7735091
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "24.mp4",
+   "source": "S2_Fall_24.mp4",
+   "description": "Standing from the bed and then falling sideways on the ground",
+   "annotation": "Falling (SW)[3.3 to 6.4]; Sitting[0 to 1.7]; Standing[2 to 3.2]",
+   "fall": [
+    [
+     3.3,
+     6.4
+    ]
+   ],
+   "duration": 7.14,
+   "fps": 29.843,
+   "frames": 213,
+   "rows": 204,
+   "fallRows": 87,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/24.mp4",
+   "bytes": 7389558
+  },
+  {
+   "subject": 2,
+   "cls": "Fall",
+   "file": "25.mp4",
+   "source": "S2_Fall_25.mp4",
+   "description": "Standing then falling backward on the ground",
+   "annotation": "Falling (BW)[3 to 7]; Standing[0 to 3]",
+   "fall": [
+    [
+     3.0,
+     7.0
+    ]
+   ],
+   "duration": 7.3,
+   "fps": 29.872,
+   "frames": 218,
+   "rows": 173,
+   "fallRows": 97,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/Fall/25.mp4",
+   "bytes": 7550478
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "01.mp4",
+   "source": "S2_ADL_01.mp4",
+   "description": "Talking on the mobile phone while sitting on the bed and walking",
+   "annotation": "Sitting [0 to 7]; Standing [7.3 to 8.1]; Walking[8.1 to 11]",
+   "fall": [],
+   "duration": 11.39,
+   "fps": 29.841,
+   "frames": 340,
+   "rows": 165,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/01.mp4",
+   "bytes": 11622498
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "02.mp4",
+   "source": "S2_ADL_02.mp4",
+   "description": "Picking up a water bottle from the ground and drinking while sitting on the bed",
+   "annotation": "Drinking[10.5 to 11]; Sitting [0 to 11];",
+   "fall": [],
+   "duration": 11.79,
+   "fps": 29.847,
+   "frames": 352,
+   "rows": 296,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/02.mp4",
+   "bytes": 11856629
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "03.mp4",
+   "source": "S2_ADL_03.mp4",
+   "description": "Walking; removing dust from the bed using a pillow; and sleeping on the bed",
+   "annotation": "Sitting[5.6 to 7.4]; Sleeping[8 to 11]; Walking[0 to 4.6]",
+   "fall": [],
+   "duration": 11.94,
+   "fps": 29.822,
+   "frames": 356,
+   "rows": 228,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/03.mp4",
+   "bytes": 12178337
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "04.mp4",
+   "source": "S2_ADL_04.mp4",
+   "description": "Yoga: Standing forward bend (Uttanasana)",
+   "annotation": "Exercising[0 to 7]; Standing[0 to 7]",
+   "fall": [],
+   "duration": 7.84,
+   "fps": 29.841,
+   "frames": 234,
+   "rows": 110,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/04.mp4",
+   "bytes": 8300595
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "05.mp4",
+   "source": "S2_ADL_05.mp4",
+   "description": "Throwing a book on the bed; standing up from the ground; walking; and opening the curtain",
+   "annotation": "Sitting[0 to 2.8]; Standing[3.1 to 4.1]; Walking[4.1 to 10]",
+   "fall": [],
+   "duration": 10.82,
+   "fps": 29.859,
+   "frames": 323,
+   "rows": 109,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/05.mp4",
+   "bytes": 11172187
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "06.mp4",
+   "source": "S2_ADL_06.mp4",
+   "description": "Picking up the mobile phone from the ground; placing it on the bed; and sitting on the bed",
+   "annotation": "Sitting[9.7 to 3]; Standing[0 to 0.5; 4.2 to 6.5]; Walking[0.5 to 1.8; 6 to 8.7]",
+   "fall": [],
+   "duration": 10.75,
+   "fps": 29.851,
+   "frames": 321,
+   "rows": 198,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/06.mp4",
+   "bytes": 11333632
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "07.mp4",
+   "source": "S2_ADL_07.mp4",
+   "description": "Exercising (Moving both hands up and down)",
+   "annotation": "Exercising[0 to 13]; Standing[0 to 13]",
+   "fall": [],
+   "duration": 12.99,
+   "fps": 29.861,
+   "frames": 388,
+   "rows": 355,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/07.mp4",
+   "bytes": 13334845
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "08.mp4",
+   "source": "S2_ADL_08.mp4",
+   "description": "Exercising (Stretching thigh and trying to touch the ground:Pyramid Pose)",
+   "annotation": "Exercising[0 to 13]; Standing[4.5 to 6.2; 10 to 13]",
+   "fall": [],
+   "duration": 13.67,
+   "fps": 29.856,
+   "frames": 408,
+   "rows": 271,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/08.mp4",
+   "bytes": 14001257
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "09.mp4",
+   "source": "S2_ADL_09.mp4",
+   "description": "Standing up from a sitting position on the bed and then sitting on the ground",
+   "annotation": "Sitting[0 to 0.5; 3.7 to 10]; Standing[0.5 to 1.3]; Walking[0.5 to 3.1]",
+   "fall": [],
+   "duration": 10.96,
+   "fps": 29.834,
+   "frames": 327,
+   "rows": 294,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/09.mp4",
+   "bytes": 11237415
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "10.mp4",
+   "source": "S2_ADL_10.mp4",
+   "description": "Standing up from the ground and closing the curtain",
+   "annotation": "Standing[0.1 to 2.1]; Walking[2.1 to 5]",
+   "fall": [],
+   "duration": 7.57,
+   "fps": 29.862,
+   "frames": 226,
+   "rows": 152,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/10.mp4",
+   "bytes": 7729870
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "11.mp4",
+   "source": "S2_ADL_11.mp4",
+   "description": "Removing the shirt and hanging it on the hanger",
+   "annotation": "Standing[0 to 4.7]; Walking[5 to 6.5; 8 to 10]",
+   "fall": [],
+   "duration": 9.99,
+   "fps": 29.844,
+   "frames": 298,
+   "rows": 219,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/11.mp4",
+   "bytes": 10144022
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "12.mp4",
+   "source": "S2_ADL_12.mp4",
+   "description": "Going to bed and sleeping (belly facing downwards)",
+   "annotation": "Sleeping[3 to 7]; Standing[0 to 0.1]",
+   "fall": [],
+   "duration": 7.6,
+   "fps": 29.862,
+   "frames": 227,
+   "rows": 107,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/12.mp4",
+   "bytes": 7791870
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "13.mp4",
+   "source": "S2_ADL_13.mp4",
+   "description": "Sitting on the ground and reading a book",
+   "annotation": "Reading[1 to 4]; Sitting[1 to 4]; Standing[0 to 0.5]",
+   "fall": [],
+   "duration": 4.85,
+   "fps": 29.907,
+   "frames": 145,
+   "rows": 53,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/13.mp4",
+   "bytes": 5042870
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "14.mp4",
+   "source": "S2_ADL_14.mp4",
+   "description": "Walking and reading something while sitting on the bed",
+   "annotation": "Reading[8.6 to 11]; Sitting[4.6 to 11]; Walking[0 to 3.6]",
+   "fall": [],
+   "duration": 11.06,
+   "fps": 15.012,
+   "frames": 166,
+   "rows": 23,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/14.mp4",
+   "bytes": 5961059
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "15.mp4",
+   "source": "S2_ADL_15.mp4",
+   "description": "Reading a newspaper while sitting on the bed and placing a pillow on the lap",
+   "annotation": "Reading[6.5 to 11]; Sitting[0 to 11]",
+   "fall": [],
+   "duration": 11.92,
+   "fps": 15.015,
+   "frames": 179,
+   "rows": 83,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/15.mp4",
+   "bytes": 6478341
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "16.mp4",
+   "source": "S2_ADL_16.mp4",
+   "description": "Reading a newspaper; throwing the newspaper; and sleeping",
+   "annotation": "Reading[0 to 5.8]; Sleeping[9 to 11]",
+   "fall": [],
+   "duration": 11.54,
+   "fps": 14.995,
+   "frames": 173,
+   "rows": 102,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/16.mp4",
+   "bytes": 6180584
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "17.mp4",
+   "source": "S2_ADL_17.mp4",
+   "description": "Standing up from bed; walking; and checking the dress on the hanger",
+   "annotation": "Standing[3.5 to 4; 6.8 to 10]; Walking[4.1 to 6.8]",
+   "fall": [],
+   "duration": 11.67,
+   "fps": 15.001,
+   "frames": 175,
+   "rows": 71,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/17.mp4",
+   "bytes": 6329895
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "18.mp4",
+   "source": "S2_ADL_18.mp4",
+   "description": "Walking; opening the window; and looking outside",
+   "annotation": "Standing[2 to 11]; Walking[0 to 2]",
+   "fall": [],
+   "duration": 11.67,
+   "fps": 15.002,
+   "frames": 175,
+   "rows": 2,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/18.mp4",
+   "bytes": 6235033
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "19.mp4",
+   "source": "S2_ADL_19.mp4",
+   "description": "Sitting on the ground and writing in a notebook",
+   "annotation": "Sitting[1 to 11]; Walking[0 to 0.6]; Writing[5 to 11]",
+   "fall": [],
+   "duration": 11.33,
+   "fps": 15.005,
+   "frames": 170,
+   "rows": 19,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/19.mp4",
+   "bytes": 6099589
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "20.mp4",
+   "source": "S2_ADL_20.mp4",
+   "description": "Standing up; picking up a water bottle; and drinking water while sitting on the ground",
+   "annotation": "Drinking[7.4 to 9.4]; Sitting[3.7 to 11]; Standing[0 to 3.2]",
+   "fall": [],
+   "duration": 11.67,
+   "fps": 15.002,
+   "frames": 175,
+   "rows": 129,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/20.mp4",
+   "bytes": 6259591
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "21.mp4",
+   "source": "S2_ADL_21.mp4",
+   "description": "Picking up a pen from the ground and walking",
+   "annotation": "Standing[0 to 6.6]; Walking[6.6 to 10]",
+   "fall": [],
+   "duration": 10.53,
+   "fps": 15.006,
+   "frames": 158,
+   "rows": 64,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/21.mp4",
+   "bytes": 5703502
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "22.mp4",
+   "source": "S2_ADL_22.mp4",
+   "description": "Exercising (Push-up) and sitting",
+   "annotation": "Exercising[1.9 to 8.3]; Sitting[9.5 to 10.5]",
+   "fall": [],
+   "duration": 12.13,
+   "fps": 15.005,
+   "frames": 182,
+   "rows": 36,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/22.mp4",
+   "bytes": 6399428
+  },
+  {
+   "subject": 2,
+   "cls": "ADL",
+   "file": "23.mp4",
+   "source": "S2_ADL_23.mp4",
+   "description": "Eating biscuits while sitting on the bed with legs folded",
+   "annotation": "Eating[4.2 to 5.2]; Sitting[0 to 7]",
+   "fall": [],
+   "duration": 7.28,
+   "fps": 14.972,
+   "frames": 109,
+   "rows": 96,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%202/ADL/23.mp4",
+   "bytes": 1426689
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "01.mp4",
+   "source": "S3_Fall_01.mp4",
+   "description": "falling forward",
+   "annotation": "Fall (FW)[0 to 3]",
+   "fall": [
+    [
+     0.0,
+     3.0
+    ]
+   ],
+   "duration": 3.81,
+   "fps": 29.925,
+   "frames": 114,
+   "rows": 14,
+   "fallRows": 14,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/01.mp4",
+   "bytes": 4135599
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "02.mp4",
+   "source": "S3_Fall_02.mp4",
+   "description": "Falling on the bed (forward)",
+   "annotation": "Fall (FW)[2.6 to 6]; Standing[1.3 to 2.2]; Walking[0 to 1.3]",
+   "fall": [
+    [
+     2.6,
+     6.0
+    ]
+   ],
+   "duration": 6.56,
+   "fps": 29.87,
+   "frames": 196,
+   "rows": 164,
+   "fallRows": 71,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/02.mp4",
+   "bytes": 6999116
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "03.mp4",
+   "source": "S3_Fall_03.mp4",
+   "description": "Falling backward on the floor",
+   "annotation": "Falling (BW)[1.5 to 5]; Standing[0 to 1.5]",
+   "fall": [
+    [
+     1.5,
+     5.0
+    ]
+   ],
+   "duration": 5.6,
+   "fps": 29.813,
+   "frames": 167,
+   "rows": 108,
+   "fallRows": 89,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/03.mp4",
+   "bytes": 5753609
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "04.mp4",
+   "source": "S3_Fall_04.mp4",
+   "description": "Walking and then falling backward on the floor",
+   "annotation": "Falling (BW)[1.2 to 5]; Walking[0 to 1.2]",
+   "fall": [
+    [
+     1.2,
+     5.0
+    ]
+   ],
+   "duration": 5.46,
+   "fps": 29.867,
+   "frames": 163,
+   "rows": 112,
+   "fallRows": 80,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/04.mp4",
+   "bytes": 5697448
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "05.mp4",
+   "source": "S3_Fall_05.mp4",
+   "description": "Falling slowly from standing position to the floor",
+   "annotation": "Falling (BW)[3.2 to 10]; Standing[0 to 3]",
+   "fall": [
+    [
+     3.2,
+     10.0
+    ]
+   ],
+   "duration": 10.05,
+   "fps": 29.853,
+   "frames": 300,
+   "rows": 142,
+   "fallRows": 91,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/05.mp4",
+   "bytes": 10206712
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "06.mp4",
+   "source": "S3_Fall_06.mp4",
+   "description": "Falling (backward) on the floor from the sitting position",
+   "annotation": "Falling (BW) [0 to 5]",
+   "fall": [
+    [
+     0.0,
+     5.0
+    ]
+   ],
+   "duration": 5.55,
+   "fps": 29.89,
+   "frames": 166,
+   "rows": 157,
+   "fallRows": 142,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/06.mp4",
+   "bytes": 5941313
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "07.mp4",
+   "source": "S3_Fall_07.mp4",
+   "description": "Falling on the floor from the standing position",
+   "annotation": "Falling (BW)[1 to 9]; Standing[0 to 1]",
+   "fall": [
+    [
+     1.0,
+     9.0
+    ]
+   ],
+   "duration": 9.03,
+   "fps": 29.805,
+   "frames": 269,
+   "rows": 269,
+   "fallRows": 239,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/07.mp4",
+   "bytes": 9262980
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "08.mp4",
+   "source": "S3_Fall_08.mp4",
+   "description": "Falling on the right side onto the floor from a standing position",
+   "annotation": "Falling (SW)[0 to 6]",
+   "fall": [
+    [
+     0.0,
+     6.0
+    ]
+   ],
+   "duration": 6.34,
+   "fps": 29.35,
+   "frames": 186,
+   "rows": 33,
+   "fallRows": 33,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/08.mp4",
+   "bytes": 6524154
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "09.mp4",
+   "source": "S3_Fall_09.mp4",
+   "description": "Reading the book while sitting on the ground; then falling backward",
+   "annotation": "Falling (BW)[3.3 to 6]; Reading[0 to 3.3]; Sitting[0 to 3.4]",
+   "fall": [
+    [
+     3.3,
+     6.0
+    ]
+   ],
+   "duration": 6.22,
+   "fps": 29.883,
+   "frames": 186,
+   "rows": 63,
+   "fallRows": 57,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/09.mp4",
+   "bytes": 6430062
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "10.mp4",
+   "source": "S3_Fall_10.mp4",
+   "description": "Falling forward on the bed",
+   "annotation": "Falling (FW)[1.7 to 4]",
+   "fall": [
+    [
+     1.7,
+     4.0
+    ]
+   ],
+   "duration": 4.39,
+   "fps": 29.871,
+   "frames": 131,
+   "rows": 70,
+   "fallRows": 18,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/10.mp4",
+   "bytes": 4533133
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "11.mp4",
+   "source": "S3_Fall_11.mp4",
+   "description": "Eating in standing position then falling forward",
+   "annotation": "Falling (FW)[4.7 to 8]; Eating[0 to 2]; Standing[0 to 4.6]",
+   "fall": [
+    [
+     4.7,
+     8.0
+    ]
+   ],
+   "duration": 8.95,
+   "fps": 29.847,
+   "frames": 267,
+   "rows": 29,
+   "fallRows": 17,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/11.mp4",
+   "bytes": 9172835
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "12.mp4",
+   "source": "S3_Fall_12.mp4",
+   "description": "Falling backward from the bed",
+   "annotation": "Falling (BW)[1.6 to 4]; Standing[0 to 0.8]",
+   "fall": [
+    [
+     1.6,
+     4.0
+    ]
+   ],
+   "duration": 4.26,
+   "fps": 29.839,
+   "frames": 127,
+   "rows": 106,
+   "fallRows": 51,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/12.mp4",
+   "bytes": 4513787
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "13.mp4",
+   "source": "S3_Fall_13.mp4",
+   "description": "Writing something in a notebook while sitting position on the floor; then falling backward",
+   "annotation": "Falling (BW)[1.4 to 4]; Sitting[0 to 1.4]; Writing[0 to 1.3]",
+   "fall": [
+    [
+     1.4,
+     4.0
+    ]
+   ],
+   "duration": 4.05,
+   "fps": 29.89,
+   "frames": 121,
+   "rows": 79,
+   "fallRows": 72,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/13.mp4",
+   "bytes": 4490977
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "14.mp4",
+   "source": "S3_Fall_14.mp4",
+   "description": "Falling backward on the floor while removing the shirt and trying to hang it on the hangar",
+   "annotation": "Falling (BW)[8.1 to 12]; Standing[4.6 to 8.1];Walking[0 to 4.6]",
+   "fall": [
+    [
+     8.1,
+     12.0
+    ]
+   ],
+   "duration": 12.31,
+   "fps": 29.824,
+   "frames": 367,
+   "rows": 253,
+   "fallRows": 81,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/14.mp4",
+   "bytes": 12639388
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "15.mp4",
+   "source": "S3_Fall_15.mp4",
+   "description": "Trying to drink water from the water bottle and then falling on the floor",
+   "annotation": "Falling (BW)[1.9 to 5]; Standing[0 to 1.8]",
+   "fall": [
+    [
+     1.9,
+     5.0
+    ]
+   ],
+   "duration": 5.65,
+   "fps": 15.045,
+   "frames": 85,
+   "rows": 18,
+   "fallRows": 15,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/15.mp4",
+   "bytes": 3155467
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "16.mp4",
+   "source": "S3_Fall_16.mp4",
+   "description": "Walking and then falling left side on the floor",
+   "annotation": "Falling (SW)[1.8 to 7]; Walking[0 to 1.7]",
+   "fall": [
+    [
+     1.8,
+     7.0
+    ]
+   ],
+   "duration": 6.08,
+   "fps": 14.966,
+   "frames": 91,
+   "rows": 53,
+   "fallRows": 46,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/16.mp4",
+   "bytes": 3349906
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "17.mp4",
+   "source": "S3_Fall_17.mp4",
+   "description": "Reading newspaper then falling Backward on the bed",
+   "annotation": "Falling (BW)[1.4 to 8]; Reading[0 to 1.1]; Sitting[0 to 1.4]",
+   "fall": [
+    [
+     1.4,
+     8.0
+    ]
+   ],
+   "duration": 8.51,
+   "fps": 15.035,
+   "frames": 128,
+   "rows": 32,
+   "fallRows": 10,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/17.mp4",
+   "bytes": 4685086
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "18.mp4",
+   "source": "S3_Fall_18.mp4",
+   "description": "Sitting on the bed; then falling on the floor",
+   "annotation": "Falling (SW)[4.2 to 11]; Sitting[0 to 3.2]",
+   "fall": [
+    [
+     4.2,
+     11.0
+    ]
+   ],
+   "duration": 11.87,
+   "fps": 14.991,
+   "frames": 178,
+   "rows": 66,
+   "fallRows": 3,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/18.mp4",
+   "bytes": 6314610
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "19.mp4",
+   "source": "S3_Fall_19.mp4",
+   "description": "Falling on the floor from the standing position",
+   "annotation": "Falling (BW)[2 to 5]; Standing[0 to 1.9]",
+   "fall": [
+    [
+     2.0,
+     5.0
+    ]
+   ],
+   "duration": 5.71,
+   "fps": 15.052,
+   "frames": 86,
+   "rows": 34,
+   "fallRows": 6,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/19.mp4",
+   "bytes": 1163962
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "20.mp4",
+   "source": "S3_Fall_20.mp4",
+   "description": "Walking then falling forward on the floor",
+   "annotation": "Falling (FW)[2.3 to 6]; Walking[0 to 2.2]",
+   "fall": [
+    [
+     2.3,
+     6.0
+    ]
+   ],
+   "duration": 6.24,
+   "fps": 15.061,
+   "frames": 94,
+   "rows": 32,
+   "fallRows": 8,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/20.mp4",
+   "bytes": 1276484
+  },
+  {
+   "subject": 3,
+   "cls": "Fall",
+   "file": "21.mp4",
+   "source": "S3_Fall_21.mp4",
+   "description": "Drinking in standing position then falling sideways",
+   "annotation": "Falling (SW)[5.4 to 9]; Drinking[0 to 1.4]; Standing[0 to 4.4]",
+   "fall": [
+    [
+     5.4,
+     9.0
+    ]
+   ],
+   "duration": 9.17,
+   "fps": 29.881,
+   "frames": 274,
+   "rows": 237,
+   "fallRows": 89,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/Fall/21.mp4",
+   "bytes": 9366624
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "01.mp4",
+   "source": "S3_ADL_01.mp4",
+   "description": "Writing something in the notebook while sitting on the bed",
+   "annotation": "Sitting[0 to 8]; Writing[0 to 8]",
+   "fall": [],
+   "duration": 8.75,
+   "fps": 29.817,
+   "frames": 261,
+   "rows": 261,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/01.mp4",
+   "bytes": 8915311
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "02.mp4",
+   "source": "S3_ADL_02.mp4",
+   "description": "Exercise (Hand up & down)",
+   "annotation": "Exercising[0 to 9]; Standing[0 to 9]",
+   "fall": [],
+   "duration": 9.14,
+   "fps": 29.877,
+   "frames": 273,
+   "rows": 273,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/02.mp4",
+   "bytes": 9386201
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "03.mp4",
+   "source": "S3_ADL_03.mp4",
+   "description": "Getting up from the sleeping position from the bed; Putting a mask on the face; then walking",
+   "annotation": "Sitting[3 to 7.4]; Sleeping[0 to 1]; Standing[7.6 to 8.4]; Walking[8.5 to 9]",
+   "fall": [],
+   "duration": 9.92,
+   "fps": 29.833,
+   "frames": 296,
+   "rows": 233,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/03.mp4",
+   "bytes": 10102214
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "04.mp4",
+   "source": "S3_ADL_04.mp4",
+   "description": "Picking a book from the floor and putting it on the bed; sitting on the bed",
+   "annotation": "Sitting[9.2 to 10]; Standing[2.4 to 3.6; 6.6 to 7.9; Walking[3.6 to 5.2; 7.9 to 9.2]",
+   "fall": [],
+   "duration": 10.05,
+   "fps": 29.852,
+   "frames": 300,
+   "rows": 102,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/04.mp4",
+   "bytes": 10300270
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "05.mp4",
+   "source": "S3_ADL_05.mp4",
+   "description": "Exercising (hand down & up with body bending)",
+   "annotation": "Exercising[0 to 5]; Standing[0 to 5]",
+   "fall": [],
+   "duration": 5.17,
+   "fps": 29.791,
+   "frames": 154,
+   "rows": 3,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/05.mp4",
+   "bytes": 5410881
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "06.mp4",
+   "source": "S3_ADL_06.mp4",
+   "description": "Exercising then sitting down on the floor",
+   "annotation": "Exercising[0 to 5.1]; Sitting[5.1 to 8]",
+   "fall": [],
+   "duration": 8.95,
+   "fps": 29.848,
+   "frames": 267,
+   "rows": 120,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/06.mp4",
+   "bytes": 9084601
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "07.mp4",
+   "source": "S3_ADL_07.mp4",
+   "description": "Exercising (sitting and standing)",
+   "annotation": "Exercising[0 to 3]; Standing[0 to 0.3; 1.5 to 2.2]",
+   "fall": [],
+   "duration": 3.35,
+   "fps": 29.891,
+   "frames": 100,
+   "rows": 100,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/07.mp4",
+   "bytes": 3599323
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "08.mp4",
+   "source": "S3_ADL_08.mp4",
+   "description": "Sitting to sleeping on the floor",
+   "annotation": "Sitting[0 to 0.8]; Sleeping[0.8 to 4]",
+   "fall": [],
+   "duration": 4.9,
+   "fps": 29.819,
+   "frames": 146,
+   "rows": 132,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/08.mp4",
+   "bytes": 5172948
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "09.mp4",
+   "source": "S3_ADL_09.mp4",
+   "description": "Sleeping on the floor to sitting and then standing",
+   "annotation": "Sitting[2.5 to 6]; Sleeping[0 to 2.2]; Standing[6.2 to 7]",
+   "fall": [],
+   "duration": 7.78,
+   "fps": 29.836,
+   "frames": 232,
+   "rows": 213,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/09.mp4",
+   "bytes": 8018966
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "10.mp4",
+   "source": "S3_ADL_10.mp4",
+   "description": "Opening the window curtain and the window",
+   "annotation": "Standing[0 to 12]",
+   "fall": [],
+   "duration": 12.43,
+   "fps": 29.839,
+   "frames": 371,
+   "rows": 272,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/10.mp4",
+   "bytes": 12788851
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "11.mp4",
+   "source": "S3_ADL_11.mp4",
+   "description": "Closing the window curtain and the window",
+   "annotation": "Standing[2.7 to 12]; Walking[0 to 2.7]",
+   "fall": [],
+   "duration": 12.08,
+   "fps": 29.88,
+   "frames": 361,
+   "rows": 214,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/11.mp4",
+   "bytes": 12320822
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "12.mp4",
+   "source": "S3_ADL_12.mp4",
+   "description": "Changing pages of a book while sitting on the bed; standing",
+   "annotation": "Reading; Sitting[0.8 to 8.1]; Standing[8.1 to 9.2]; Walking[9.2 to 10]",
+   "fall": [],
+   "duration": 10.67,
+   "fps": 14.991,
+   "frames": 160,
+   "rows": 87,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/12.mp4",
+   "bytes": 5814420
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "13.mp4",
+   "source": "S3_ADL_13.mp4",
+   "description": "Sitting on the floor",
+   "annotation": "Sitting[0 to 8]",
+   "fall": [],
+   "duration": 8.64,
+   "fps": 15.044,
+   "frames": 130,
+   "rows": 6,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/13.mp4",
+   "bytes": 4930771
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "14.mp4",
+   "source": "S3_ADL_14.mp4",
+   "description": "Sitting on the floor & drinking water from the water bottle",
+   "annotation": "Drinking[3.5 to 6]; Sitting[0 to 8]",
+   "fall": [],
+   "duration": 8.87,
+   "fps": 15.002,
+   "frames": 133,
+   "rows": 118,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/14.mp4",
+   "bytes": 4901751
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "15.mp4",
+   "source": "S3_ADL_15.mp4",
+   "description": "Reading newspaper while sitting on the floor",
+   "annotation": "Reading[0 to 7]; Sitting[0 to 7]",
+   "fall": [],
+   "duration": 7.67,
+   "fps": 15.003,
+   "frames": 115,
+   "rows": 111,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/15.mp4",
+   "bytes": 4160966
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "16.mp4",
+   "source": "S3_ADL_16.mp4",
+   "description": "Eating while sitting on the ground",
+   "annotation": "Eating[0 to 10]; Sitting[0 to 10]",
+   "fall": [],
+   "duration": 10.26,
+   "fps": 29.833,
+   "frames": 306,
+   "rows": 306,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/16.mp4",
+   "bytes": 10556263
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "17.mp4",
+   "source": "S3_ADL_17.mp4",
+   "description": "Drinking water from a water bottle while sitting on the bed Putting the water bottle on the bed",
+   "annotation": "Drinking[1.8 to 4.1]; Sitting[0 to 12]",
+   "fall": [],
+   "duration": 12.13,
+   "fps": 15.005,
+   "frames": 182,
+   "rows": 180,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/17.mp4",
+   "bytes": 6499280
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "18.mp4",
+   "source": "S3_ADL_18.mp4",
+   "description": "Walking; sitting on the bed and eating biscuits",
+   "annotation": "Eating[5.1 to 5.8]; Sitting[0.6 to 11]; Walking[0 to 0.5]",
+   "fall": [],
+   "duration": 11.12,
+   "fps": 15.016,
+   "frames": 167,
+   "rows": 144,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/18.mp4",
+   "bytes": 2171202
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "19.mp4",
+   "source": "S3_ADL_19.mp4",
+   "description": "Picking the pen from the floor and putting it on the bed",
+   "annotation": "Walking[1.8 to 5]",
+   "fall": [],
+   "duration": 6.51,
+   "fps": 15.046,
+   "frames": 98,
+   "rows": 45,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/19.mp4",
+   "bytes": 1375610
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "20.mp4",
+   "source": "S3_ADL_20.mp4",
+   "description": "Talking on the phone while sitting on the bed",
+   "annotation": "Sitting[0 to 9]",
+   "fall": [],
+   "duration": 9.39,
+   "fps": 15.011,
+   "frames": 141,
+   "rows": 141,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/20.mp4",
+   "bytes": 1841867
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "21.mp4",
+   "source": "S3_ADL_21.mp4",
+   "description": "Drinking while sitting on the bed",
+   "annotation": "Drinking[0 to 5.1]; Sitting[ 0 to 10]",
+   "fall": [],
+   "duration": 10.23,
+   "fps": 29.828,
+   "frames": 305,
+   "rows": 300,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/21.mp4",
+   "bytes": 10543223
+  },
+  {
+   "subject": 3,
+   "cls": "ADL",
+   "file": "22.mp4",
+   "source": "S3_ADL_22.mp4",
+   "description": "Writing while sitting on the bed",
+   "annotation": "Sitting[0 to 9]; Writing[0 to 9]",
+   "fall": [],
+   "duration": 9.49,
+   "fps": 29.822,
+   "frames": 283,
+   "rows": 283,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%203/ADL/22.mp4",
+   "bytes": 9751145
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "01.mp4",
+   "source": "S4_Fall_01.mp4",
+   "description": "Standing on the bed to falling (LS) on the bed",
+   "annotation": "Falling (SW)[1.8 to 4]; Standing[0 to 1.5]",
+   "fall": [
+    [
+     1.8,
+     4.0
+    ]
+   ],
+   "duration": 4.66,
+   "fps": 29.844,
+   "frames": 139,
+   "rows": 68,
+   "fallRows": 27,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/01.mp4",
+   "bytes": 1714708
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "02.mp4",
+   "source": "S4_Fall_02.mp4",
+   "description": "Falling (LS) from the bed to the floor",
+   "annotation": "Falling (SW)[1.5 to 2]; Sleeping[0 to 1.4]",
+   "fall": [
+    [
+     1.5,
+     2.0
+    ]
+   ],
+   "duration": 2.98,
+   "fps": 29.892,
+   "frames": 89,
+   "rows": 61,
+   "fallRows": 15,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/02.mp4",
+   "bytes": 1110158
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "03.mp4",
+   "source": "S4_Fall_03.mp4",
+   "description": "Walking then falling (forward) view 1",
+   "annotation": "Falling (FW)[1.7 to 6]; Walking[0 to 1.7]",
+   "fall": [
+    [
+     1.7,
+     6.0
+    ]
+   ],
+   "duration": 6.71,
+   "fps": 29.826,
+   "frames": 200,
+   "rows": 69,
+   "fallRows": 57,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/03.mp4",
+   "bytes": 2421154
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "04.mp4",
+   "source": "S4_Fall_04.mp4",
+   "description": "Walking then falling (forward) view 2",
+   "annotation": "Falling (FW)[1.2 to 4]",
+   "fall": [
+    [
+     1.2,
+     4.0
+    ]
+   ],
+   "duration": 4.72,
+   "fps": 29.863,
+   "frames": 141,
+   "rows": 2,
+   "fallRows": 2,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/04.mp4",
+   "bytes": 4877049
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "05.mp4",
+   "source": "S4_Fall_05.mp4",
+   "description": "Falling (RS) on the bed from sitting on the bed",
+   "annotation": "Falling (SW)[2.7 to 7]; Sitting[0 to 2.4]",
+   "fall": [
+    [
+     2.7,
+     7.0
+    ]
+   ],
+   "duration": 7.41,
+   "fps": 29.826,
+   "frames": 221,
+   "rows": 221,
+   "fallRows": 128,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/05.mp4",
+   "bytes": 7685245
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "06.mp4",
+   "source": "S4_Fall_06.mp4",
+   "description": "Falling (LS) on the bed from sitting on the bed then falling (RS) to the floor",
+   "annotation": "Falling (SW)[1.1 to 6]; Sitting[0 to 1]",
+   "fall": [
+    [
+     1.1,
+     6.0
+    ]
+   ],
+   "duration": 6.13,
+   "fps": 29.855,
+   "frames": 183,
+   "rows": 122,
+   "fallRows": 89,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/06.mp4",
+   "bytes": 6374205
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "07.mp4",
+   "source": "S4_Fall_07.mp4",
+   "description": "Walking then falling (LS) on the floor",
+   "annotation": "Falling (SW)[2.4 to 6]; Walking[0 to 1.6]",
+   "fall": [
+    [
+     2.4,
+     6.0
+    ]
+   ],
+   "duration": 6.31,
+   "fps": 29.817,
+   "frames": 188,
+   "rows": 32,
+   "fallRows": 13,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/07.mp4",
+   "bytes": 6413959
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "08.mp4",
+   "source": "S4_Fall_08.mp4",
+   "description": "Falling backward on the bed from sitting on the bed",
+   "annotation": "Falling (BW)[2.3 to 6]; Sitting[0 to 2.2]",
+   "fall": [
+    [
+     2.3,
+     6.0
+    ]
+   ],
+   "duration": 6.26,
+   "fps": 29.884,
+   "frames": 187,
+   "rows": 99,
+   "fallRows": 30,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/08.mp4",
+   "bytes": 6535767
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "09.mp4",
+   "source": "S4_Fall_09.mp4",
+   "description": "Falling backward on the bed from sitting on the bed",
+   "annotation": "Falling (BW)[2.3 6]; Sitting[0 to 2]",
+   "fall": [
+    [
+     2.3,
+     6.0
+    ]
+   ],
+   "duration": 6.07,
+   "fps": 29.84,
+   "frames": 181,
+   "rows": 133,
+   "fallRows": 63,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/09.mp4",
+   "bytes": 6249112
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "10.mp4",
+   "source": "S4_Fall_10.mp4",
+   "description": "Reading a book while sitting on the chair then falling (FW) on the ground",
+   "annotation": "Falling (FW)[2.2 to 5]; Reading[0 to 2.1]; Sitting[0 to 2.1]",
+   "fall": [
+    [
+     2.2,
+     5.0
+    ]
+   ],
+   "duration": 5.06,
+   "fps": 29.856,
+   "frames": 151,
+   "rows": 9,
+   "fallRows": 6,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/10.mp4",
+   "bytes": 5303241
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "11.mp4",
+   "source": "S4_Fall_11.mp4",
+   "description": "Walking then falling (FW: only waist to toe is visible after falling)",
+   "annotation": "Falling (FW)[1.2 to 4]; Walking[0 to 1]",
+   "fall": [
+    [
+     1.2,
+     4.0
+    ]
+   ],
+   "duration": 4.56,
+   "fps": 29.815,
+   "frames": 136,
+   "rows": 82,
+   "fallRows": 61,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/11.mp4",
+   "bytes": 4788639
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "12.mp4",
+   "source": "S4_Fall_12.mp4",
+   "description": "Falling (FW)to the floor from sitting on the bed",
+   "annotation": "Falling (FW)[1.5 to 4]; Sitting[0 to 1.3]",
+   "fall": [
+    [
+     1.5,
+     4.0
+    ]
+   ],
+   "duration": 4.63,
+   "fps": 29.836,
+   "frames": 138,
+   "rows": 74,
+   "fallRows": 20,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/12.mp4",
+   "bytes": 4851884
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "13.mp4",
+   "source": "S4_Fall_13.mp4",
+   "description": "Falling (sideways) on the bed from sitting on the bed",
+   "annotation": "Falling (SW)[0.3 to 5]",
+   "fall": [
+    [
+     0.3,
+     5.0
+    ]
+   ],
+   "duration": 4.99,
+   "fps": 29.84,
+   "frames": 149,
+   "rows": 149,
+   "fallRows": 140,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/13.mp4",
+   "bytes": 5212102
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "14.mp4",
+   "source": "S4_Fall_14.mp4",
+   "description": "Falling (RS) on the bed from sitting on the bed then falling (LS) to the floor",
+   "annotation": "Falling (SW)[0.8 to 5]; Sitting[0 to 0.8]",
+   "fall": [
+    [
+     0.8,
+     5.0
+    ]
+   ],
+   "duration": 5.25,
+   "fps": 29.907,
+   "frames": 157,
+   "rows": 94,
+   "fallRows": 69,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/14.mp4",
+   "bytes": 5494513
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "15.mp4",
+   "source": "S4_Fall_15.mp4",
+   "description": "Falling (FW) on the floor from sitting on the bed",
+   "annotation": "Falling (FW); Sitting[0 to 1.7]",
+   "fall": [
+    [
+     1.7,
+     4.85
+    ]
+   ],
+   "duration": 4.85,
+   "fps": 29.9,
+   "frames": 145,
+   "rows": 62,
+   "fallRows": 11,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/15.mp4",
+   "bytes": 5091720
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "16.mp4",
+   "source": "S4_Fall_16.mp4",
+   "description": "Walking then falling (FW) on the floor",
+   "annotation": "Falling (FW)[3.2 to 7]; Walking[0 to 2.9]",
+   "fall": [
+    [
+     3.2,
+     7.0
+    ]
+   ],
+   "duration": 7.11,
+   "fps": 29.835,
+   "frames": 212,
+   "rows": 123,
+   "fallRows": 92,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/16.mp4",
+   "bytes": 7300320
+  },
+  {
+   "subject": 4,
+   "cls": "Fall",
+   "file": "17.mp4",
+   "source": "S4_Fall_17.mp4",
+   "description": "Falling (LS) on the bed from sitting on the bed",
+   "annotation": "Falling (SW)[2.8 to 6]; Sitting[0 to 2.6]",
+   "fall": [
+    [
+     2.8,
+     6.0
+    ]
+   ],
+   "duration": 6.93,
+   "fps": 29.873,
+   "frames": 207,
+   "rows": 206,
+   "fallRows": 95,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/Fall/17.mp4",
+   "bytes": 7109838
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "01.mp4",
+   "source": "S4_ADL_01.mp4",
+   "description": "Wiping the face with a handkerchief while sitting on the bed; cleaning the goggles and putting them on",
+   "annotation": "Sitting[0 to 12]",
+   "fall": [],
+   "duration": 12.4,
+   "fps": 29.835,
+   "frames": 370,
+   "rows": 370,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/01.mp4",
+   "bytes": 12882539
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "02.mp4",
+   "source": "S4_ADL_02.mp4",
+   "description": "Talking on the mobile phone while walking",
+   "annotation": "Walking[0 to 10]",
+   "fall": [],
+   "duration": 10.56,
+   "fps": 29.825,
+   "frames": 315,
+   "rows": 210,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/02.mp4",
+   "bytes": 11087188
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "03.mp4",
+   "source": "S4_ADL_03.mp4",
+   "description": "Reading a book while sitting on the bed",
+   "annotation": "Reading[3.8 to 8]; Sitting[ 0 to 8]",
+   "fall": [],
+   "duration": 8.95,
+   "fps": 29.847,
+   "frames": 267,
+   "rows": 24,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/03.mp4",
+   "bytes": 9430862
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "04.mp4",
+   "source": "S4_ADL_04.mp4",
+   "description": "Using a laptop while sitting on the bed",
+   "annotation": "Sitting[0 to 13]",
+   "fall": [],
+   "duration": 13.01,
+   "fps": 29.824,
+   "frames": 388,
+   "rows": 2,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/04.mp4",
+   "bytes": 13673909
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "05.mp4",
+   "source": "S4_ADL_05.mp4",
+   "description": "Doing exercise (push-up); view 1",
+   "annotation": "Exercising[2.6 to 7]; Walking[0 to 1.9]",
+   "fall": [],
+   "duration": 7.36,
+   "fps": 29.885,
+   "frames": 220,
+   "rows": 61,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/05.mp4",
+   "bytes": 7978111
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "06.mp4",
+   "source": "S4_ADL_06.mp4",
+   "description": "Doing exercise (push-up); view 2",
+   "annotation": "Exercising[1.4 to 6]; Walking[0 to 1]",
+   "fall": [],
+   "duration": 6.58,
+   "fps": 29.798,
+   "frames": 196,
+   "rows": 25,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/06.mp4",
+   "bytes": 7176201
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "07.mp4",
+   "source": "S4_ADL_07.mp4",
+   "description": "Doing exercise (push-up); view 3",
+   "annotation": "Exercising[0 to 4]",
+   "fall": [],
+   "duration": 4.99,
+   "fps": 29.839,
+   "frames": 149,
+   "rows": 90,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/07.mp4",
+   "bytes": 5575628
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "08.mp4",
+   "source": "S4_ADL_08.mp4",
+   "description": "Sleeping to sitting; putting on the goggles and drinking water",
+   "annotation": "Drinking[8.5 to 12]; Sitting[2.1 to 12]; Sleeping[0 to 1.1]",
+   "fall": [],
+   "duration": 12.34,
+   "fps": 29.828,
+   "frames": 368,
+   "rows": 336,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/08.mp4",
+   "bytes": 12953561
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "09.mp4",
+   "source": "S4_ADL_09.mp4",
+   "description": "Reading a book and checking the mobile phone while sitting on the bed",
+   "annotation": "Reading[0 to 12]; Sitting[0 to 12]",
+   "fall": [],
+   "duration": 12.13,
+   "fps": 29.845,
+   "frames": 362,
+   "rows": 361,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/09.mp4",
+   "bytes": 12447609
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "10.mp4",
+   "source": "S4_ADL_10.mp4",
+   "description": "Walking then sleeping on the bed after removing the goggles",
+   "annotation": "Sleeping[4.3 to 12]; Walking[0 to 1.4]",
+   "fall": [],
+   "duration": 12.8,
+   "fps": 29.841,
+   "frames": 382,
+   "rows": 117,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/10.mp4",
+   "bytes": 13287314
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "11.mp4",
+   "source": "S4_ADL_11.mp4",
+   "description": "Copying content from a book into a notebook while sitting on the floor",
+   "annotation": "Sitting[0 to 10]; Writing[2.7 to 10]",
+   "fall": [],
+   "duration": 10.72,
+   "fps": 29.847,
+   "frames": 320,
+   "rows": 314,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/11.mp4",
+   "bytes": 11019500
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "12.mp4",
+   "source": "S4_ADL_12.mp4",
+   "description": "Stopping copying from a book and drinking water while sitting on the floor",
+   "annotation": "Drinking[4.5 to 8]; Reading[0 to 1.6]; Sitting[0 to 8]; Writing[0 to 1.6]",
+   "fall": [],
+   "duration": 8.61,
+   "fps": 29.851,
+   "frames": 257,
+   "rows": 256,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/12.mp4",
+   "bytes": 8879979
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "13.mp4",
+   "source": "S4_ADL_13.mp4",
+   "description": "Writing while sitting on the chair",
+   "annotation": "Sitting[0 to 5]; Writing[0 to 5]",
+   "fall": [],
+   "duration": 5.49,
+   "fps": 29.875,
+   "frames": 164,
+   "rows": 13,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/13.mp4",
+   "bytes": 5741194
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "14.mp4",
+   "source": "S4_ADL_14.mp4",
+   "description": "Sitting in the chair to standing on the floor; then picking up the water bottle and drinking water from it",
+   "annotation": "Drinking[4.5 to 6.7]; Standing[0 to 0.3; 1.5 to 8]; Walking[0.4 to 1.4]",
+   "fall": [],
+   "duration": 8.31,
+   "fps": 29.859,
+   "frames": 248,
+   "rows": 43,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/14.mp4",
+   "bytes": 8425027
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "15.mp4",
+   "source": "S4_ADL_15.mp4",
+   "description": "Sitting to sleeping on the bed",
+   "annotation": "Sitting[0 to 0.5]; Sleeping[1.6 to 5]",
+   "fall": [],
+   "duration": 5.33,
+   "fps": 29.834,
+   "frames": 159,
+   "rows": 140,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/15.mp4",
+   "bytes": 5516254
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "16.mp4",
+   "source": "S4_ADL_16.mp4",
+   "description": "Sitting on the bed; removing the goggles; then sleeping",
+   "annotation": "Sitting[0.5 to 2.8]; Sleeping[2.9 to 7]",
+   "fall": [],
+   "duration": 7.14,
+   "fps": 29.842,
+   "frames": 213,
+   "rows": 213,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/16.mp4",
+   "bytes": 7385513
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "17.mp4",
+   "source": "S4_ADL_17.mp4",
+   "description": "Picking up the book from the floor and putting it on the bed",
+   "annotation": "Walking[0 to 6]",
+   "fall": [],
+   "duration": 6.23,
+   "fps": 29.878,
+   "frames": 186,
+   "rows": 88,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/17.mp4",
+   "bytes": 6422176
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "18.mp4",
+   "source": "S4_ADL_18.mp4",
+   "description": "Wiping the face with a handkerchief; putting on the goggles; then reading a book",
+   "annotation": "Reading[11.5 to 14]; Sitting[0.7 to 14]",
+   "fall": [],
+   "duration": 14.1,
+   "fps": 29.864,
+   "frames": 421,
+   "rows": 421,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/18.mp4",
+   "bytes": 5094294
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "19.mp4",
+   "source": "S4_ADL_19.mp4",
+   "description": "Walking; then picking up the biscuit jar and eating biscuits from it after sitting on the bed",
+   "annotation": "Eating[7.7 to 9]; Sitting[6.9 to 9]; Standing[3 to 6.4]; Walking[0 to 1.7]",
+   "fall": [],
+   "duration": 9.91,
+   "fps": 29.883,
+   "frames": 296,
+   "rows": 207,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/19.mp4",
+   "bytes": 3574963
+  },
+  {
+   "subject": 4,
+   "cls": "ADL",
+   "file": "20.mp4",
+   "source": "S4_ADL_20.mp4",
+   "description": "Eating biscuits then picking up the water bottle from the floor and drinking the water from it after sitting on the bed; keeping the bottle on the floor",
+   "annotation": "Drinking[4.6 to 10.4]; Eating[16.2 to 17]; Sitting[2.8 to 17]; Standing[0.7 to 2.6]",
+   "fall": [],
+   "duration": 17.52,
+   "fps": 29.849,
+   "frames": 523,
+   "rows": 491,
+   "fallRows": 0,
+   "url": "https://raw.githubusercontent.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos/5abac7693229900cf80f722e878fbb119211fc1c/Subject%204/ADL/20.mp4",
+   "bytes": 6333828
+  }
+ ]
+}

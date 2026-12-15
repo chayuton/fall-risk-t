@@ -132,6 +132,23 @@ fall-detection-system/
 * เมื่อเทรนโมเดลบนเดสก์ท็อป ให้รัน `python tools/export_web_model.py` เพื่ออัปเดตโมเดลที่มากับเว็บ (`web/models/fall_model.json`)
 * `vercel.json` บอก Vercel ให้เสิร์ฟ `web/` และคัดลอก `assets/pose_landmarker_full.task` ตอน build ส่วน `.vercelignore` ตัดโค้ด Python ออก
 
+### ข้อมูลทดสอบ (GMDCSA-24)
+
+หน้า **ติดตั้งข้อมูลทดสอบ** ทำให้ลองใช้ทุกเมนูได้โดยไม่ต้องใช้กล้องหรือเตรียมวิดีโอเอง ข้อมูลมาจากชุดข้อมูลเปิด [GMDCSA-24](https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos) (สัญญาอนุญาต MIT, ผู้แสดง 4 คน, 160 คลิปจากเว็บแคม)
+
+* **ท่าทางที่สกัดแล้ว** อยู่ใน `web/samples/gmdcsa24/` (21,039 เฟรม: ล้ม 4,234 ปกติ 16,805) สกัดทุกเฟรมด้วย `core/pose_estimator.py` และ `core/angle_calculator.py` ตัวเดียวกับ `collect_data.py` จึงมีคอลัมน์เหมือน CSV ที่เก็บเอง ป้ายกำกับรายเฟรมมาจาก annotation ของชุดข้อมูล: ช่วง Falling = 1 ช่วงอื่นและคลิป ADL = 0
+* กดติดตั้งแล้ว Subject ที่ไม่ได้เลือกจะเป็น `session_GMDCSA24_S*_….csv` ใน `data/raw` ส่วน Subject ที่เลือกเก็บไว้ทดสอบ (ค่าเริ่มต้น Subject 4) รวมเป็น `test_GMDCSA24_S4.csv` ซึ่งไม่ถูกนำไปฝึก แต่หน้าประเมินโมเดลและ `evaluate_model.py` หาเจอเอง จากนั้นทำต่อตามลำดับ 6 → 8 → 7 → 2 → 3 → ประเมินโมเดล
+* **วิดีโอตัวอย่าง** ไม่ได้เก็บไว้ในโปรเจกต์ เบราว์เซอร์ดาวน์โหลดจาก GitHub ของผู้จัดทำเมื่อกดปุ่ม แล้วส่งต่อให้หน้า 1 (โหมด Bulk) หรือหน้า 4 (เล่นแทนกล้อง)
+* ปุ่ม **ลบข้อมูลทดสอบ** ลบเฉพาะไฟล์ที่ชื่อมี `GMDCSA24` ใน `data/raw` และ `data/clean`
+* สร้างชุดข้อมูลทดสอบใหม่ได้ด้วย:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos gmdcsa24
+python tools/build_sample_data.py gmdcsa24
+```
+
+เมื่อใช้ในงานวิจัยให้อ้างอิง E. Alam, A. Sufian, P. Dutta, M. Leo, and I. A. Hameed, "GMDCSA-24: A dataset for human fall detection in videos," *Data in Brief*, vol. 57, 110892, 2024, doi:10.1016/j.dib.2024.110892
+
 ทดสอบบนเครื่อง:
 
 ```bash
