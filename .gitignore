@@ -7,3 +7,20 @@ data/
 build/
 dist/
 .agents/
+# Python / env
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Secrets & local config
+.env.*
+*.pem
+*.key
+
+# Logs & OS / editor files
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
