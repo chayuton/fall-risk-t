@@ -6,6 +6,7 @@ import { detect, getLandmarker } from "../lib/pose.js";
 import { files } from "../lib/store.js";
 import { h, logger, stampCompact, stampRow, nextFrame } from "../lib/util.js";
 import { Viewer, cameraSettings } from "../lib/viewer.js";
+import { cameraSupportProblem } from "../lib/camera.js";
 
 const FALL_WORDS = ["fall", "slip", "trip", "collapse"];
 const VIDEO_STEP = 1 / 30; // ประมวลผลวิดีโอทีละเฟรม (30 fps)
@@ -77,7 +78,7 @@ export function render(root) {
     h("option", { value: "webcam" }, "[1] กล้อง Webcam"),
     h("option", { value: "file" }, "[2] ไฟล์วิดีโอ"),
     h("option", { value: "bulk" }, "[3] หลายไฟล์วิดีโอ (Bulk)"));
-  const cam = cameraSettings();
+  const cam = cameraSettings(viewer);
   const sens = sensitivityControls();
   const fileInput = h("input", { type: "file", accept: "video/*" });
   const bulkInput = h("input", { type: "file", accept: "video/*,.mp4,.avi,.mov,.mkv,.webm", multiple: true });
@@ -135,6 +136,7 @@ export function render(root) {
 
   function finish() {
     state = null;
+    cam.showInfo(null);
     viewer.close();
     btnStart.disabled = false;
     btnStop.disabled = true;
@@ -156,6 +158,7 @@ export function render(root) {
     let landmarker;
     try {
       landmarker = await getLandmarker(sens.value);
+      log("โหลด MediaPipe Pose สำเร็จ");
     } catch (e) {
       log(`[ERROR] โหลด MediaPipe ไม่สำเร็จ: ${e.message ?? e}`, "err");
       btnStart.disabled = false;
@@ -177,8 +180,14 @@ export function render(root) {
   async function runWebcam(subjectId, landmarker) {
     const c = cam.value;
     log("กำลังเชื่อมต่อกล้อง...");
-    await viewer.openCamera(c.deviceId, c.width, c.height);
-    cam.refresh();
+    try {
+      const info = await viewer.openCamera(c);
+      cam.refresh();
+      cam.showInfo(info);
+      log(`เชื่อมต่อ ${info.label} (${info.width}x${info.height})`);
+    } catch (e) {
+      throw new Error(e.friendly || e.message);
+    }
     webcamKeys.hidden = false;
     setMode("PAUSED");
     log("กด N = ท่าปกติ (0), F = ท่าล้ม (1), P/Space = หยุดชั่วคราว, Q/ESC = บันทึกและจบ");
@@ -255,8 +264,11 @@ export function render(root) {
     }
   }
 
+  getLandmarker().catch(() => {}); // โหลด MediaPipe ล่วงหน้า
+  const camProblem = cameraSupportProblem();
   root.append(
     h("h2", {}, "1. เก็บข้อมูลการเคลื่อนไหว (Data Acquisition)"),
+    camProblem ? h("div", { class: "note error" }, camProblem) : "",
     h("div", { class: "box" },
       h("div", { class: "row" }, h("label", {}, "Subject ID ", subject), h("label", {}, "แหล่งข้อมูล ", sourceSel)),
       optWebcam, optFile, optBulk, sens.el,

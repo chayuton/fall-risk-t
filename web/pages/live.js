@@ -7,6 +7,7 @@ import { detect, getLandmarker } from "../lib/pose.js";
 import { files } from "../lib/store.js";
 import { h, download, nextFrame } from "../lib/util.js";
 import { Viewer, cameraSettings } from "../lib/viewer.js";
+import { cameraSupportProblem } from "../lib/camera.js";
 
 const LIVE_FILE = "live_collected_data.csv";
 
@@ -28,7 +29,7 @@ function beep() {
 
 export function render(root) {
   const viewer = new Viewer();
-  const cam = cameraSettings();
+  const cam = cameraSettings(viewer);
   const tester = h("input", { type: "text", value: "Subject_01" });
   const fileInput = h("input", { type: "file", accept: "video/*" });
   const btnCam = h("button", {}, "เปิดกล้อง");
@@ -47,6 +48,8 @@ export function render(root) {
     buffer: h("dd", {}, "–"), fps: h("dd", {}, "–"), rows: h("dd", {}, "0"), alerts: h("dd", {}, "0"),
   };
   const note = h("div", { class: "note", hidden: true });
+  const errorBox = h("div", { class: "note error", hidden: true });
+  const camProblem = cameraSupportProblem();
   const btnDownload = h("button", { class: "secondary" }, "ดาวน์โหลด live_collected_data.csv");
   const btnClear = h("button", { class: "secondary" }, "ล้างข้อมูล live");
 
@@ -112,13 +115,20 @@ export function render(root) {
   async function run(open) {
     if (!model) return;
     let landmarker;
+    btnCam.disabled = true;
+    setStatus("idle", "กำลังเปิดกล้องและโหลดโมเดล...");
     try {
-      landmarker = await getLandmarker();
-      await open();
+      // ขอสิทธิ์กล้องพร้อมกับโหลดโมเดล ผู้ใช้จะเห็นหน้าต่างขออนุญาตทันที
+      [landmarker] = await Promise.all([getLandmarker(), open()]);
     } catch (e) {
-      setStatus("idle", `เริ่มไม่ได้: ${e.message ?? e}`);
+      viewer.close();
+      setStatus("idle", "เริ่มไม่ได้");
+      errorBox.hidden = false;
+      errorBox.textContent = e.friendly || `เริ่มไม่ได้: ${e.message ?? e}`;
+      btnCam.disabled = false;
       return;
     }
+    errorBox.hidden = true;
     running = true;
     stopFlag = false;
     btnCam.disabled = true;
@@ -174,6 +184,7 @@ export function render(root) {
     }
     await flush();
     viewer.close();
+    cam.showInfo(null);
     running = false;
     btnCam.disabled = false;
     btnStop.disabled = true;
@@ -182,7 +193,7 @@ export function render(root) {
 
   btnCam.addEventListener("click", () => {
     const c = cam.value;
-    run(() => viewer.openCamera(c.deviceId, c.width, c.height).then(() => cam.refresh()));
+    run(() => viewer.openCamera(c).then((info) => { cam.refresh(); cam.showInfo(info); }));
   });
   fileInput.addEventListener("change", () => {
     const f = fileInput.files[0];
@@ -197,6 +208,7 @@ export function render(root) {
   }
   document.addEventListener("keydown", onKey);
 
+  getLandmarker().catch(() => {}); // โหลด MediaPipe ล่วงหน้า
   loadActiveModel().then(({ model: m, source }) => {
     model = m;
     info.model.textContent = `${source === "trained" ? "เทรนในเว็บ" : "fall_model.keras"} (${m.numFeatures} ฟีเจอร์)`;
@@ -208,6 +220,8 @@ export function render(root) {
   root.append(
     h("h2", {}, "4. ตรวจจับความเสี่ยงแบบเรียลไทม์ (Real-time Tracking)"),
     note,
+    camProblem ? h("div", { class: "note error" }, camProblem) : "",
+    errorBox,
     h("div", { class: "box" },
       h("div", { class: "row" }, h("label", {}, "ชื่อ/ID ผู้ทดสอบ (กด N เพื่อเปลี่ยน) ", tester)),
       cam.el,

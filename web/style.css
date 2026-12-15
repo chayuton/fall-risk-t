@@ -95,3 +95,5 @@ ol.diag li { margin-bottom: 10px; }
 .tag.ok { background: #166534; }
 .tag.missing { background: #b91c1c; }
 .tag.info { background: #1d4ed8; }
+.viewer.mirror video, .viewer.mirror canvas { transform: scaleX(-1); }
+.note.error { background: #450a0a; border-color: #b91c1c; color: #fecaca; }

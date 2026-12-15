@@ -12,6 +12,7 @@ export const POSE_MODEL_URLS = [
 let visionPromise;
 let filesetPromise;
 let cached = null; // { key, landmarker }
+let inflight = null; // { key, promise }
 let lastTs = 0;
 export let loadedFrom = null;
 
@@ -34,6 +35,17 @@ export async function getLandmarker({
 } = {}) {
   const key = `${det}|${pres}|${track}`;
   if (cached?.key === key) return cached.landmarker;
+  if (inflight?.key === key) return inflight.promise;
+  const promise = createLandmarker(key, det, pres, track);
+  inflight = { key, promise };
+  try {
+    return await promise;
+  } finally {
+    if (inflight?.promise === promise) inflight = null;
+  }
+}
+
+async function createLandmarker(key, det, pres, track) {
   const { PoseLandmarker } = await vision();
   const fs = await fileset();
   let lastErr;
