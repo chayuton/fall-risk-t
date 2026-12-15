@@ -1,4 +1,6 @@
 * { box-sizing: border-box; }
+/* ให้แอตทริบิวต์ hidden ซ่อนได้จริง แม้คลาสจะกำหนด display ไว้ (.row, .placeholder ฯลฯ) */
+[hidden] { display: none !important; }
 body {
   margin: 0; font-family: "Sarabun", "Noto Sans Thai", system-ui, sans-serif;
   background: #0f172a; color: #e2e8f0; line-height: 1.5;
@@ -97,3 +99,8 @@ ol.diag li { margin-bottom: 10px; }
 .tag.info { background: #1d4ed8; }
 .viewer.mirror video, .viewer.mirror canvas { transform: scaleX(-1); }
 .note.error { background: #450a0a; border-color: #b91c1c; color: #fecaca; }
+.note.ok { background: #052e16; border-color: #15803d; color: #bbf7d0; }
+.note.info { background: #172554; border-color: #1d4ed8; color: #bfdbfe; }
+.scroll { max-height: 420px; overflow: auto; border-radius: 8px; }
+.scroll table.grid { margin: 0; }
+.scroll thead th { position: sticky; top: 0; background: #1e293b; }
