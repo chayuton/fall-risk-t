@@ -3,62 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pre-Fall Detection (Web)</title>
+  <title>Pre-Fall Detection System</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>ระบบตรวจจับการเสียการทรงตัว (Pre-Fall Detection)</h1>
-    <p class="sub">MediaPipe Pose + GRU ประมวลผลในเบราว์เซอร์ทั้งหมด ภาพจากกล้องไม่ถูกส่งออกจากเครื่อง</p>
-  </header>
-
-  <main>
-    <section class="controls">
-      <button id="btnCamera" disabled>เปิดกล้อง</button>
-      <label class="file">
-        หรือเลือกไฟล์วิดีโอ
-        <input id="fileInput" type="file" accept="video/*" disabled />
-      </label>
-      <button id="btnStop" disabled>หยุด</button>
-      <span id="loadStatus" class="muted">กำลังโหลดโมเดล...</span>
-    </section>
-
-    <div id="modelNote" class="note" hidden></div>
-
-    <section class="stage">
-      <div class="viewer">
-        <video id="video" playsinline muted></video>
-        <canvas id="overlay"></canvas>
-        <div id="placeholder">กด "เปิดกล้อง" เพื่อเริ่มตรวจจับ</div>
-      </div>
-
-      <aside class="panel">
-        <div id="status" class="status normal">NORMAL</div>
-        <div class="metric">
-          <span>ความเสี่ยงล้ม</span>
-          <div class="bar"><div id="riskFill"></div><div id="threshold"></div></div>
-          <strong id="riskText">–</strong>
-        </div>
-        <dl>
-          <dt>มุมสะโพกซ้าย</dt><dd id="leftAngle">–</dd>
-          <dt>มุมสะโพกขวา</dt><dd id="rightAngle">–</dd>
-          <dt>เฟรมในบัฟเฟอร์</dt><dd id="bufferInfo">–</dd>
-          <dt>FPS</dt><dd id="fps">–</dd>
-        </dl>
-        <label class="threshold-input">
-          เกณฑ์แจ้งเตือน
-          <input id="thresholdInput" type="range" min="0.1" max="0.95" step="0.05" value="0.6" />
-          <span id="thresholdValue">0.60</span>
-        </label>
-      </aside>
-    </section>
-  </main>
-
+  <div class="layout">
+    <nav id="nav">
+      <a class="brand" href="#home">Pre-Fall Detection</a>
+    </nav>
+    <main id="content"></main>
+  </div>
   <footer class="muted">
-    ต้องเปิดผ่าน HTTPS หรือ localhost เบราว์เซอร์จึงจะอนุญาตให้ใช้กล้อง ·
-    ใช้เพื่อการสาธิตและวิจัย ไม่ใช่อุปกรณ์ทางการแพทย์
+    ต้องเปิดผ่าน HTTPS หรือ localhost เบราว์เซอร์จึงจะอนุญาตให้ใช้กล้อง · ใช้เพื่อการสาธิตและวิจัย ไม่ใช่อุปกรณ์ทางการแพทย์
   </footer>
-
   <script type="module" src="app.js"></script>
 </body>
 </html>

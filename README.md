@@ -112,13 +112,25 @@ fall-detection-system/
 **เวอร์ชันปรับปรุงความเสถียร:** Antigravity AI Pair Programmer
 ---
 
-## 🌐 เว็บเวอร์ชัน (Vercel)
+## 🌐 เว็บแอปพลิเคชัน (Vercel)
 
-โฟลเดอร์ `web/` เป็นหน้าเว็บแบบ Static ที่รันการตรวจจับทั้งหมดในเบราว์เซอร์ของผู้ใช้ (กล้อง → MediaPipe Pose JS → โมเดล GRU ที่เขียนด้วย JavaScript) จึง Deploy บน Vercel ได้โดยไม่ต้องมีเซิร์ฟเวอร์ Python และภาพจากกล้องไม่ถูกส่งออกจากเครื่อง
+โฟลเดอร์ `web/` เป็นเว็บแอปที่ทำงานได้ครบทุกเมนูเหมือนโปรแกรมเดสก์ท็อป โดยประมวลผลทั้งหมดในเบราว์เซอร์ (กล้อง → MediaPipe Pose JS → GRU) ภาพจากกล้องไม่ถูกส่งออกจากเครื่อง และ Deploy บน Vercel แบบ Static ได้โดยไม่ต้องมีเซิร์ฟเวอร์ Python
 
-* `vercel.json` บอก Vercel ให้เสิร์ฟโฟลเดอร์ `web/` และคัดลอก `assets/pose_landmarker_full.task` ตอน build
-* `.vercelignore` ตัดโค้ด Python ฝั่งเดสก์ท็อปออกจากการ Deploy
-* เมื่อเทรนโมเดลใหม่ ให้รัน `python tools/export_web_model.py` เพื่ออัปเดต `web/models/fall_model.json`
+| เมนูเดสก์ท็อป | บนเว็บ |
+| --- | --- |
+| [1] เก็บข้อมูล (Webcam / ไฟล์วิดีโอ / โฟลเดอร์วิดีโอ, ปุ่ม N/F/P/Q, ปรับความไว MediaPipe) | ครบ เลือกหลายไฟล์แทนโฟลเดอร์ ได้ CSV รูปแบบเดียวกัน |
+| [2] วิเคราะห์สถิติฟีเจอร์ | ครบ + ดาวน์โหลด `feature_statistics_report.csv` |
+| [3] ฝึกสอนโมเดล GRU | ครบ ใช้ TensorFlow.js สถาปัตยกรรมและค่าเดียวกัน |
+| [4] ตรวจจับเรียลไทม์ (ชื่อผู้ทดสอบ, เลือกกล้อง/ความละเอียด, บันทึก `live_collected_data.csv`) | ครบ + เสียงเตือนและการแจ้งเตือนของเบราว์เซอร์ |
+| [5] ตรวจสอบสถานะระบบ | ครบ |
+| [6] ทำความสะอาดข้อมูล / [7] ปรับสมดุล / [8] ตรวจสัดส่วน | ครบ (ผลตรงกับ Python) |
+| `evaluate_model.py` | ครบ (Accuracy, Confusion Matrix, Classification Report) |
+
+ข้อมูลทั้งหมดเก็บในเบราว์เซอร์ (IndexedDB) ที่หน้า **จัดการไฟล์ข้อมูล** ดาวน์โหลดเป็น ZIP ที่มี `data/raw` และ `data/clean` เพื่อใช้กับโปรแกรมเดสก์ท็อปได้ทันที หรือนำเข้า CSV จากเดสก์ท็อปขึ้นเว็บก็ได้
+
+* โมเดลที่เทรนบนเว็บดาวน์โหลดเป็น `fall_model.json` แล้วแปลงเป็น `.keras` ได้ด้วย `python tools/web_model_to_keras.py fall_model.json`
+* เมื่อเทรนโมเดลบนเดสก์ท็อป ให้รัน `python tools/export_web_model.py` เพื่ออัปเดตโมเดลที่มากับเว็บ (`web/models/fall_model.json`)
+* `vercel.json` บอก Vercel ให้เสิร์ฟ `web/` และคัดลอก `assets/pose_landmarker_full.task` ตอน build ส่วน `.vercelignore` ตัดโค้ด Python ออก
 
 ทดสอบบนเครื่อง:
 
@@ -129,4 +141,4 @@ python -m http.server 8000 -d web
 ```
 
 > [!WARNING]
-> `assets/fall_model.keras` ปัจจุบันรับข้อมูล **14 ฟีเจอร์** ต่อเฟรม แต่ `collect_data.py` / `live_inference.py` สร้าง **20 ฟีเจอร์** (มุม 2 + x,y,z 6 จุด) ทำให้ `live_inference.py` ใช้โมเดลนี้ไม่ได้ ควรเทรนโมเดลใหม่จากข้อมูลชุดปัจจุบัน ระหว่างนี้เว็บจะใช้ มุม 2 + x,y 6 จุด เป็นการชั่วคราว
+> `assets/fall_model.keras` ปัจจุบันรับข้อมูล **14 ฟีเจอร์** ต่อเฟรม แต่ `collect_data.py` / `live_inference.py` สร้าง **20 ฟีเจอร์** ทำให้ `live_inference.py` ใช้โมเดลนี้ไม่ได้ ควรเทรนโมเดลใหม่ (บนเว็บเมนู 3 หรือบนเดสก์ท็อป)
