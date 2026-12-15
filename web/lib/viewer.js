@@ -1,5 +1,5 @@
 // กล่องแสดงภาพกล้อง/วิดีโอ พร้อมวาดโครงร่าง (แทน cv2.imshow)
-import { CONNECTIONS, TARGET_LANDMARKS } from "./features.js";
+import { CONNECTIONS, TARGET_LANDMARKS, DISPLAY_CONNECTIONS, DISPLAY_LANDMARKS, pointOf } from "./features.js";
 import { h } from "./util.js";
 import { loadPrefs, openCameraStream, savePrefs } from "./camera.js";
 
@@ -76,43 +76,72 @@ export class Viewer {
   }
 
   // วาดจุด/เส้น และข้อความเพิ่มเติม (เหมือน PoseEstimator.process_frame + putText)
-  draw(points, { status, statusColor = "#ff3b30", angles, bbox, bboxColor } = {}) {
+  // joints = ผลจาก jointAngles() ใช้แสดงมุมเข่าและไหล่ซ้าย/ขวาบนภาพ
+  draw(points, { status, statusColor = "#ff3b30", angles, joints, bbox, bboxColor } = {}) {
     const W = (this.canvas.width = this.video.videoWidth || 640);
     const H = (this.canvas.height = this.video.videoHeight || 480);
     const ctx = this.ctx;
     ctx.clearRect(0, 0, W, H);
-    const px = (i) => [points.norm[i][0] * W, points.norm[i][1] * H];
+    const has = (i) => !!pointOf(points, i);
+    const px = (i) => { const p = pointOf(points, i); return [p[0] * W, p[1] * H]; };
     if (points) {
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = "rgb(0,200,255)";
-      for (const [a, b] of CONNECTIONS) {
-        if (!(a in points.norm) || !(b in points.norm)) continue;
-        ctx.beginPath();
-        ctx.moveTo(...px(a));
-        ctx.lineTo(...px(b));
-        ctx.stroke();
+      const line = (pairs, color, width) => {
+        ctx.lineWidth = width;
+        ctx.strokeStyle = color;
+        for (const [a, b] of pairs) {
+          if (!has(a) || !has(b)) continue;
+          ctx.beginPath();
+          ctx.moveTo(...px(a));
+          ctx.lineTo(...px(b));
+          ctx.stroke();
+        }
+      };
+      const dots = (ids, color, r) => {
+        ctx.fillStyle = color;
+        for (const i of ids) {
+          if (!has(i)) continue;
+          ctx.beginPath();
+          ctx.arc(...px(i), r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+      // แขนท่อนบนและหน้าแข้ง (ใช้แสดงมุมเท่านั้น) วาดจางกว่าโครงที่ใช้กับโมเดล
+      if (joints) {
+        line(DISPLAY_CONNECTIONS, "rgba(200,200,255,0.75)", 2);
+        dots(DISPLAY_LANDMARKS, "rgba(200,200,255,0.9)", 5);
       }
-      ctx.fillStyle = "rgb(0,255,0)";
-      for (const i of TARGET_LANDMARKS) {
-        if (!(i in points.norm)) continue;
-        ctx.beginPath();
-        ctx.arc(...px(i), 7, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (angles && 23 in points.norm && 24 in points.norm) {
-        const mir = this.el.classList.contains("mirror");
-        const text = (t, x, y) => {
-          ctx.save();
-          if (mir) { ctx.translate(x, y); ctx.scale(-1, 1); ctx.fillText(t, 0, 0); } else ctx.fillText(t, x, y);
-          ctx.restore();
-        };
-        ctx.font = "bold 20px sans-serif";
-        ctx.fillStyle = "#ffff00";
-        const [lx, ly] = px(23);
-        text(`L:${Math.trunc(angles.left)}`, lx + 20, ly);
-        ctx.fillStyle = "#ffa500";
-        const [rx, ry] = px(24);
-        text(`R:${Math.trunc(angles.right)}`, rx - 80, ry);
+      line(CONNECTIONS, "rgb(0,200,255)", 3);
+      dots(TARGET_LANDMARKS, "rgb(0,255,0)", 7);
+
+      // ข้อความบนภาพ: คิดตำแหน่งเป็นพิกัดบนจอ (หลังกลับภาพกระจกแล้ว) ให้อ่านได้ปกติเสมอ
+      const mir = this.el.classList.contains("mirror");
+      ctx.font = "bold 18px sans-serif";
+      const screenX = (i) => (mir ? W - px(i)[0] : px(i)[0]);
+      const text = (t, sx, y, color) => {
+        ctx.save();
+        if (mir) { ctx.translate(W - sx, y); ctx.scale(-1, 1); } else ctx.translate(sx, y);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(0,0,0,0.75)";
+        ctx.strokeText(t, 0, 0);
+        ctx.fillStyle = color;
+        ctx.fillText(t, 0, 0);
+        ctx.restore();
+      };
+      // วางข้อความไว้ด้านนอกลำตัว: จุดที่อยู่ขวากว่าบนจอ ข้อความไปทางขวา อีกจุดไปทางซ้าย
+      const pair = (li, ri, lt, rt) => {
+        const outer = has(li) && has(ri) ? (screenX(li) >= screenX(ri) ? li : ri) : null;
+        for (const [i, t, color] of [[li, lt, "#ffff00"], [ri, rt, "#ffa500"]]) {
+          if (t == null || !has(i)) continue;
+          const w = ctx.measureText(t).width;
+          const toRight = outer == null ? i === li : i === outer;
+          text(t, toRight ? screenX(i) + 14 : screenX(i) - 14 - w, px(i)[1] + 6, color);
+        }
+      };
+      if (angles && has(23) && has(24)) pair(23, 24, `L:${Math.trunc(angles.left)}`, `R:${Math.trunc(angles.right)}`);
+      if (joints) {
+        const t = (name, side, v) => (v == null ? null : `${name} ${side}:${Math.round(v)}`);
+        pair(25, 26, t("Knee", "L", joints.kneeL), t("Knee", "R", joints.kneeR));
+        pair(11, 12, t("Sh", "L", joints.shoulderL), t("Sh", "R", joints.shoulderR));
       }
       if (bbox) {
         const xs = Object.values(points.norm).map((p) => p[0] * W);
@@ -203,5 +232,25 @@ export function cameraSettings(viewer) {
       info.textContent = i ? `ใช้งาน: ${i.label} (${i.width}x${i.height})` : "";
     },
     refresh,
+  };
+}
+
+// แผงตัวเลขมุมข้อต่อ ซ้าย/ขวา (สะโพก เข่า ไหล่) ใช้ในหน้าเก็บข้อมูลและหน้าตรวจจับสด
+export function jointAnglePanel() {
+  const rows = [
+    ["มุมสะโพก", "hipL", "hipR"],
+    ["มุมเข่า", "kneeL", "kneeR"],
+    ["มุมไหล่", "shoulderL", "shoulderR"],
+  ];
+  const cells = {};
+  const td = (key) => (cells[key] = h("td", { class: "num" }, "–"));
+  const el = h("table", { class: "angles" },
+    h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "ซ้าย"), h("th", {}, "ขวา"))),
+    h("tbody", {}, rows.map(([name, l, r]) => h("tr", {}, h("th", {}, name), td(l), td(r)))));
+  return {
+    el,
+    update(j) {
+      for (const k of Object.keys(cells)) cells[k].textContent = j?.[k] == null ? "–" : `${j[k].toFixed(1)}°`;
+    },
   };
 }

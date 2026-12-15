@@ -1,12 +1,12 @@
 // เมนู 4: ตรวจจับความเสี่ยงแบบเรียลไทม์ (live_inference.py)
 import { CONFIG, LIVE_HEADER } from "../lib/config.js";
 import { parseCSV, toCSV } from "../lib/csv.js";
-import { extractPoints, isValidPose, frameFeatures, relativeFeatures } from "../lib/features.js";
+import { extractPoints, isValidPose, frameFeatures, relativeFeatures, jointAngles } from "../lib/features.js";
 import { loadActiveModel, modelNote } from "../lib/model.js";
 import { detect, getLandmarker } from "../lib/pose.js";
 import { files } from "../lib/store.js";
 import { h, download, nextFrame } from "../lib/util.js";
-import { Viewer, cameraSettings } from "../lib/viewer.js";
+import { Viewer, cameraSettings, jointAnglePanel } from "../lib/viewer.js";
 import { cameraSupportProblem } from "../lib/camera.js";
 import { setInputFiles, takeHandoff } from "../lib/samples.js";
 
@@ -30,6 +30,7 @@ function beep() {
 
 export function render(root) {
   const viewer = new Viewer();
+  const anglePanel = jointAnglePanel();
   const cam = cameraSettings(viewer);
   const tester = h("input", { type: "text", value: "Subject_01" });
   const fileInput = h("input", { type: "file", accept: "video/*" });
@@ -45,7 +46,7 @@ export function render(root) {
   const thrMark = h("div", { class: "thr", style: `left:${CONFIG.FALL_THRESHOLD * 100}%` });
   const riskText = h("strong", {}, "–");
   const info = {
-    model: h("dd", {}, "กำลังโหลด..."), left: h("dd", {}, "–"), right: h("dd", {}, "–"),
+    model: h("dd", {}, "กำลังโหลด..."),
     buffer: h("dd", {}, "–"), fps: h("dd", {}, "–"), rows: h("dd", {}, "0"), alerts: h("dd", {}, "0"),
   };
   const note = h("div", { class: "note", hidden: true });
@@ -151,10 +152,8 @@ export function render(root) {
       let pred = 0;
       let statusText = "NORMAL";
       let color = "#22c55e";
-      let angles = null;
       if (isValidPose(points)) {
         const { left, right, features } = frameFeatures(points, model.numFeatures);
-        angles = { left, right };
         buffer.push(features);
         if (buffer.length > model.timeSteps) buffer.shift();
         if (buffer.length === model.timeSteps) {
@@ -169,10 +168,10 @@ export function render(root) {
             alertFall(pred);
           }
         }
-        info.left.textContent = `${left.toFixed(1)}°`;
-        info.right.textContent = `${right.toFixed(1)}°`;
       }
-      viewer.draw(points, { bbox: true, bboxColor: color });
+      const joints = points ? jointAngles(points) : null;
+      anglePanel.update(joints);
+      viewer.draw(points, { bbox: true, bboxColor: color, joints });
       info.buffer.textContent = `${buffer.length} / ${model.timeSteps}`;
       info.fps.textContent = fps.toFixed(1);
       riskFill.style.width = `${pred * 100}%`;
@@ -240,10 +239,9 @@ export function render(root) {
       h("aside", { class: "panel" },
         status,
         h("div", { class: "metric" }, h("span", {}, "ความเสี่ยงล้ม"), h("div", { class: "bar" }, riskFill, thrMark), riskText),
+        anglePanel.el,
         h("dl", {},
           h("dt", {}, "โมเดล"), info.model,
-          h("dt", {}, "มุมสะโพกซ้าย"), info.left,
-          h("dt", {}, "มุมสะโพกขวา"), info.right,
           h("dt", {}, "เฟรมในบัฟเฟอร์"), info.buffer,
           h("dt", {}, "FPS"), info.fps,
           h("dt", {}, "แถวที่บันทึก (live)"), info.rows,
